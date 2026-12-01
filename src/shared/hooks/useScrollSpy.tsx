@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export const useScrollSpy = (sectionIds: string[]) => {
   const [activeLink, setActiveLink] = useState<string>("hero");
@@ -11,10 +11,11 @@ export const useScrollSpy = (sectionIds: string[]) => {
     const marginTop = 49; // height navbar
     const scrollToY =
       $element.getBoundingClientRect().top + window.scrollY - marginTop;
-    window.scrollTo({ top: scrollToY, behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: scrollToY, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
-  const determineActiveSection = () => {
+  const determineActiveSection = useCallback(() => {
     for (let i = sectionIds.length - 1; i >= 0; i--) {
       const $section = document.getElementById(sectionIds[i]);
       if ($section) {
@@ -25,7 +26,7 @@ export const useScrollSpy = (sectionIds: string[]) => {
         }
       }
     }
-  };
+  }, [sectionIds]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,7 +38,7 @@ export const useScrollSpy = (sectionIds: string[]) => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [determineActiveSection]);
 
   useEffect(() => {
     isMounted.current = true;

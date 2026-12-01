@@ -9,22 +9,26 @@ interface ContextProps {
   sideMenuOpen: boolean;
   modalCarrouselOpen: boolean;
   projectIndexActive: number;
+  projectVisibleIds: number[];
   // methods
   openSideMenu: () => void;
   closeSideMenu: () => void;
   openModalCarrousel: () => void;
   closeModalCarrousel: () => void;
   changeProjectIndexActive: (index: number) => void;
+  changeProjectVisibleIds: (ids: number[]) => void;
 }
 export interface UIState {
   sideMenuOpen: boolean;
   modalCarrouselOpen: boolean;
   projectIndexActive: number;
+  projectVisibleIds: number[];
 }
 const UI_INITIAL_STATE: UIState = {
   sideMenuOpen: false,
   modalCarrouselOpen: false,
   projectIndexActive: 0,
+  projectVisibleIds: [],
 };
 
 const UIContext = createContext({} as ContextProps);
@@ -67,6 +71,10 @@ const UIProvider = ({ children }: UIProviderProps) => {
     });
   };
 
+  const changeProjectVisibleIds = (ids: number[]) => {
+    dispatch({ type: "UI - Change Visible Projects", payload: ids });
+  };
+
   return (
     <UIContext.Provider
       value={{
@@ -76,6 +84,7 @@ const UIProvider = ({ children }: UIProviderProps) => {
         openModalCarrousel,
         closeModalCarrousel,
         changeProjectIndexActive,
+        changeProjectVisibleIds,
       }}
     >
       {children}

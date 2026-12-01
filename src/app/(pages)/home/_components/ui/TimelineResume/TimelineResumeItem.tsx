@@ -34,7 +34,7 @@ export const TimelineResumeItem = ({
       <h3 className="flex items-center mb-1 text-[26px] font-raleway font-bold text-gray-900 dark:text-white">
         {position}
       </h3>
-      <h4 className="font-open-sans font-semibold text-jc-blue-1 mt-4">
+      <h4 className="font-open-sans font-semibold text-jc-blue-1 dark:text-blue-300 mt-4">
         {company}
       </h4>
       <span className="font-raleway font-semibold mt-[10px] text-base inline-block py-[5px] px-[15px] bg-jc-gray-3 dark:text-jc-gray-2 dark:bg-jc-dark-3/85">

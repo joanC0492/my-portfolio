@@ -1,6 +1,6 @@
 # Portafolio de Joan Cochachi
 
-Sitio personal construido con Next.js App Router, React y TypeScript. Presenta el perfil WordPress & PHP Developer, habilidades, experiencia, proyectos y enlaces de contacto. El contenido se mantiene en archivos locales del repositorio.
+Sitio personal construido con Next.js App Router, React y TypeScript. Presenta el perfil Full Stack & WordPress Developer, habilidades, experiencia, proyectos filtrables, casos técnicos y enlaces de contacto. El contenido se mantiene en archivos locales del repositorio.
 
 ## Documentación del proyecto
 
@@ -39,6 +39,6 @@ npm run build
 npm run start
 ```
 
-En un despliegue real, sustituir ese valor por el dominio público. También se puede crear `.env.local` a partir de [.env.example](.env.example) y completar el valor. La compilación falla si falta `SITE_URL` en producción. La carga de fuentes usa `next/font/google`.
+En un despliegue real, sustituir ese valor por el dominio público. También se puede crear `.env.local` a partir de [.env.local.example](.env.local.example) y completar el valor. La compilación falla si falta `SITE_URL` en producción. La carga de fuentes usa `next/font/google`.
 
-Comprobaciones disponibles: `npm run lint` y `node --test tests/project-view.test.cjs` para los destinos de proyectos. No hay un script `npm test` configurado. Consultar [la guía de configuración](docs/arquitectura/07-configuracion.md) para detalles y límites.
+Comprobaciones disponibles: `npm run lint`, `npx --no-install tsc --noEmit` y `node --test tests/project-view.test.cjs`. No hay un script `npm test` configurado. Los PDF de WordPress y Full Stack están habilitados en `dataCurriculums`; Frontend y Backend permanecen pendientes. Consultar [la guía de configuración](docs/arquitectura/07-configuracion.md) para detalles y límites.

@@ -1,4 +1,15 @@
-import type { IDataProjects, IProjectPageImage } from "./portfolio.interface";
+import type { IDataProjects, IProjectPageImage, ProjectCategory } from "./portfolio.interface";
+
+export const projectCategories: ProjectCategory[] = [
+  "Full Stack", "Frontend", "Backend", "WordPress", "E-commerce", "Automatización",
+];
+
+export const getAvailableCategories = (projects: Pick<IDataProjects, "categories">[]): ProjectCategory[] =>
+  projectCategories.filter((category) => projects.some((project) => project.categories.includes(category)));
+
+export const filterProjects = <T extends Pick<IDataProjects, "categories">>(
+  projects: T[], category: ProjectCategory | "Todos"
+): T[] => category === "Todos" ? projects : projects.filter((project) => project.categories.includes(category));
 
 type ProjectDestination = Pick<
   IDataProjects,
@@ -36,6 +47,10 @@ export const getProjectUrl = (project: ProjectDestination): string | null => {
     project.pageLink?.trim() &&
     isValidPageImage(project.pageImage)
   ) {
+    return `/portafolio/${project.pageLink}`;
+  }
+
+  if (project.viewMode === "detail" && project.pageLink?.trim()) {
     return `/portafolio/${project.pageLink}`;
   }
 

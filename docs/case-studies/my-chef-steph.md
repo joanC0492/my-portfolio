@@ -65,4 +65,4 @@ Página de gift cards de My Chef Steph en WordPress y WooCommerce
 
 ## Estado
 
-Contenido aprobado, imágenes pendientes.
+Contenido editorial aprobado previamente; las imágenes públicas ya existen y están conectadas en `portfolio.data.ts`.

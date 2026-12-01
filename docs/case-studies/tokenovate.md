@@ -61,4 +61,4 @@ Página de Tokenovate con navegación Data Normalisation y botón Request a Demo
 
 ## Estado
 
-Contenido aprobado, imágenes pendientes.
+Contenido editorial aprobado previamente; las imágenes públicas ya existen y están conectadas en `portfolio.data.ts`.

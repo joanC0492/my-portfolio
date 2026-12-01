@@ -33,6 +33,8 @@ Participé en la adaptación del checkout clásico dentro de un child theme.
 
 Trabajé en la estructura visual, la navegación entre pasos, el mantenimiento de los datos del formulario y la preparación de los eventos de seguimiento del embudo de compra.
 
+El propietario identifica también la integración de pagos mediante Stripe y la lógica del proceso de compra como aspectos relevantes. Se mantiene la distinción entre la integración existente y las validaciones finales del checkout que el caso deja pendientes.
+
 ## Solución
 
 Se adaptó el checkout clásico de WooCommerce para presentarlo en dos pasos:
@@ -74,4 +76,4 @@ Checkout de Offitravel en WooCommerce con resumen del pedido y formulario de pag
 
 ## Estado
 
-Contenido aprobado, imágenes pendientes.
+Contenido editorial aprobado previamente; las imágenes públicas ya existen y están conectadas en `portfolio.data.ts`.

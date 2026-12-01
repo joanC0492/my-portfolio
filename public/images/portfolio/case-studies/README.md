@@ -1,53 +1,9 @@
-# Case Studies - Recursos visuales pendientes
+# Portadas públicas de casos de estudio
 
-Esta carpeta centraliza las imágenes para los casos de estudio.
+**Revisado:** 2026-12-01.
 
-## Imágenes pendientes (cover)
+Esta carpeta contiene dos variantes WebP por cada uno de los seis casos anteriores: MoveMyBike, H&H Classics, My Chef Steph, Veblen, Offitravel y Tokenovate. Las variantes `*-cover-1200x675.webp` están conectadas a `img` y `coverImage` en `src/app/(pages)/home/_data/portfolio.data.ts`; las variantes `*-cover.webp` también se conservan. Los archivos no se generan desde los Markdown editoriales.
 
-1. movemybike-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
+Solgas usa su imagen existente en `../projects/`. El sistema interno de compensaciones del sector bancario no tiene captura pública: su tarjeta y detalle usan un icono genérico. La imagen Open Graph global se encuentra en `../joan-cochachi-og.png`.
 
-2. handh-classics-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
-
-3. my-chef-steph-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
-
-4. veblen-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
-
-5. offitravel-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
-
-6. tokenovate-cover.webp
-- Tamaño recomendado: 1200 x 675 px
-- Proporción: 16:9
-- Formato: WebP
-- Peso recomendado: menos de 250 KB
-- Debe ser una captura pública y no contener datos sensibles
-
-## Convención para imágenes futuras
-
-- [slug]-hero.webp
-- [slug]-shot-01.webp
-- [slug]-shot-02.webp
+Para una nueva portada, usar una captura autorizada, sin credenciales ni datos internos. Conservar el nombre exacto en los datos TypeScript y verificar dimensiones, texto alternativo y contraste de la tarjeta. Para capturas verticales de detalle, consultar `docs/arquitectura/06-public-y-contenido.md`.

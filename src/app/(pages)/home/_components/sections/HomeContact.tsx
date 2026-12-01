@@ -6,7 +6,7 @@ export const HomeContact = (props: IProps) => {
   const { className, ...restProps } = props;
   // py-32
   return (
-    <section className={cn("h-screen container", className)} {...restProps}>
+    <section className={cn("min-h-[70vh] py-16 container", className)} {...restProps}>
       <div className={cn("grid h-full", "lg:grid-cols-12 items-center")}>
         <div className="lg:col-start-2 lg:col-span-10">
           <Title variant="h2" className="text-center" text="CONTACTO" line />
@@ -16,33 +16,12 @@ export const HomeContact = (props: IProps) => {
             )}
           >
             <h3 className="font-bold text-[26px]">Joan Cochachi</h3>
-            <p className="mt-4">WordPress & PHP Developer</p>
+            <p className="mt-4">Full Stack &amp; WordPress Developer</p>
             <p className="mt-4">
-              Disponible para oportunidades de trabajo remoto. Puedes
-              contactarme por correo, LinkedIn o GitHub.
+              Disponible para nuevas oportunidades profesionales en desarrollo Full Stack, Frontend, Backend, WordPress y PHP.
             </p>
-            {/* <ul className="mt-4 text-left inline-block">
-              <li>
-                <span className="mr-2">Celular:</span>
-                <a
-                  href="tel:51900556665"
-                  target="_blank"
-                  className="text-jc-blue-1"
-                >
-                  +51 900556665
-                </a>
-              </li>
-              <li className="mt-0.5">
-                <span className="mr-2">Correo:</span>
-                <a
-                  href="mailto:joan0492@gmail.com"
-                  target="_blank"
-                  className="text-jc-blue-1"
-                >
-                  joan0492@gmail.com
-                </a>
-              </li>
-            </ul> */}
+            <p className="mt-3">Lima, Perú | Disponibilidad inmediata.</p>
+            <p className="mt-3">Modalidades: Remoto · Híbrido · Presencial.</p>
             <div className="max-w-screen-sm mx-auto">
               <hr className="my-5 opacity-20" />
             </div>

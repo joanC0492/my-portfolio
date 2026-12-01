@@ -16,7 +16,7 @@ const compiled = ts.transpileModule(readFileSync(filename, "utf8"), {
 const loaded = new Module(filename, module);
 loaded.paths = Module._nodeModulePaths(path.dirname(filename));
 loaded._compile(compiled, filename);
-const { getProjectUrl } = loaded.exports;
+const { getProjectUrl, getAvailableCategories, filterProjects } = loaded.exports;
 
 const project = {
   viewMode: "external",
@@ -48,6 +48,35 @@ test("un caso destacado puede abrir una captura sin cambiar su categoría", () =
     getProjectUrl({ ...project, viewMode: "image" }),
     "/portafolio/captura-demo"
   );
+});
+
+test("un detalle privado usa su ruta interna sin captura ni enlace externo", () => {
+  assert.equal(
+    getProjectUrl({ viewMode: "detail", pageLink: "sistema-interno", link: "" }),
+    "/portafolio/sistema-interno"
+  );
+});
+
+test("las categorías visibles proceden de proyectos publicados", () => {
+  const projects = [
+    { categories: ["Frontend", "WordPress"] },
+    { categories: ["Backend", "Frontend"] },
+  ];
+  assert.deepEqual(getAvailableCategories(projects), [
+    "Frontend",
+    "Backend",
+    "WordPress",
+  ]);
+  assert.equal(getAvailableCategories(projects).includes("Automatización"), false);
+});
+
+test("un filtro admite varias categorías por proyecto sin duplicarlo", () => {
+  const projects = [
+    { id: 1, categories: ["Frontend", "Backend"] },
+    { id: 2, categories: ["WordPress"] },
+  ];
+  assert.deepEqual(filterProjects(projects, "Frontend").map((item) => item.id), [1]);
+  assert.deepEqual(filterProjects(projects, "Todos").map((item) => item.id), [1, 2]);
 });
 
 test("sin URL externa no cambia silenciosamente a la captura", () => {

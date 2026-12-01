@@ -1,16 +1,23 @@
+"use client";
+import { useState } from "react";
 import { cn } from "@/shared/helpers";
 import { ProjectItem, ProjectList, Title } from "../ui";
 import { dataProjects } from "../../_data";
+import { filterProjects, getAvailableCategories } from "../../_domain/project-view";
+import type { ProjectCategory } from "../../_domain";
 
 interface IProps extends React.ComponentPropsWithoutRef<"section"> {}
+const featuredOrder = [1, 17, 12, 15, 13, 6, 5];
 export const HomeProjects = (props: IProps) => {
   const { className, ...restProps } = props;
-  const featuredCaseStudies = dataProjects.filter(
-    (project) => project.type === "case-study" && project.featured === true
-  );
-  const legacyProjects = dataProjects.filter(
-    (project) => project.type !== "case-study"
-  );
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory | "Todos">("Todos");
+  const categories = getAvailableCategories(dataProjects);
+  const filteredProjects = filterProjects(dataProjects, activeCategory);
+  const featuredProjects = filteredProjects
+    .filter((project) => project.featured === true)
+    .sort((a, b) => featuredOrder.indexOf(a.id) - featuredOrder.indexOf(b.id));
+  const otherProjects = filteredProjects.filter((project) => project.featured !== true);
+  const visibleProjectIds = [...featuredProjects, ...otherProjects].map((project) => project.id);
 
   return (
     <section
@@ -34,23 +41,42 @@ export const HomeProjects = (props: IProps) => {
             ALGUNAS COSAS QUE HE CONSTRUIDO
           </p>
 
-          <h3 className="mt-8 text-left font-raleway text-2xl font-bold text-jc-dark-5 dark:text-white">
-            Casos destacados
-          </h3>
-          <ProjectList>
-            {featuredCaseStudies.map((project) => (
-              <ProjectItem key={project.id} {...project} />
+          <div role="group" aria-label="Filtrar proyectos" className="mt-8 flex flex-wrap justify-center gap-2">
+            {(["Todos", ...categories] as const).map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  "rounded-full border border-jc-blue-1 px-4 py-2 font-open-sans text-sm font-semibold text-jc-blue-1 hover:bg-jc-blue-1/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1 dark:border-blue-300 dark:text-blue-300 dark:hover:bg-white/10",
+                  activeCategory === category && "bg-jc-blue-1 text-white hover:bg-jc-blue-1 dark:bg-blue-300 dark:text-jc-gray-1"
+                )}
+              >
+                {category}
+              </button>
             ))}
-          </ProjectList>
+          </div>
 
-          <h3 className="mt-12 text-left font-raleway text-2xl font-bold text-jc-dark-5 dark:text-white">
-            Otros proyectos
-          </h3>
-          <ProjectList>
-            {legacyProjects.map((project) => (
-              <ProjectItem key={project.id} {...project} />
-            ))}
-          </ProjectList>
+          {filteredProjects.length === 0 && <p className="mt-8 dark:text-white">Aún no hay proyectos publicados en esta categoría.</p>}
+
+          {featuredProjects.length > 0 && <>
+            <h3 className="mt-8 text-left font-raleway text-2xl font-bold text-jc-dark-5 dark:text-white">Casos destacados</h3>
+            <ProjectList>
+              {featuredProjects.map((project) => (
+                <ProjectItem key={project.id} {...project} visibleProjectIds={visibleProjectIds} />
+              ))}
+            </ProjectList>
+          </>}
+
+          {otherProjects.length > 0 && <>
+            <h3 className="mt-12 text-left font-raleway text-2xl font-bold text-jc-dark-5 dark:text-white">Otros proyectos</h3>
+            <ProjectList>
+              {otherProjects.map((project) => (
+                <ProjectItem key={project.id} {...project} visibleProjectIds={visibleProjectIds} />
+              ))}
+            </ProjectList>
+          </>}
         </div>
       </div>
     </section>

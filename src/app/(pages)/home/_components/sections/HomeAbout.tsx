@@ -6,8 +6,9 @@ import { dataSkills } from "../../_data";
 interface IProps extends React.ComponentPropsWithoutRef<"section"> {}
 export const HomeAbout = (props: IProps) => {
   const { className, ...restProps } = props;
-  const mainSkillCategories = dataSkills.slice(0, 2);
-  const secondarySkillCategories = dataSkills.slice(2);
+  const mainSkillCategories = dataSkills.filter((category) => category.group === "principal");
+  const secondarySkillCategories = dataSkills.filter((category) => category.group === "herramientas");
+  const formationCategories = dataSkills.filter((category) => category.group === "formacion");
 
   return (
     <section
@@ -24,15 +25,16 @@ export const HomeAbout = (props: IProps) => {
           <Title variant="h2" className="text-[32px]" text="SOBRE MÍ" line />
           <div className="mx-auto mt-6 max-w-4xl px-4 text-jc-dark-5 font-open-sans text-lg font-normal leading-8 space-y-4 dark:text-jc-white-1 md:px-8">
             <p>
-              Soy desarrollador web especializado en WordPress, WooCommerce y
-              PHP. Tengo experiencia en mantenimiento, desarrollo de
-              funcionalidades, personalización de themes y plugins,
-              integraciones con servicios externos, optimización de rendimiento
-              y resolución de errores.
+              Soy desarrollador Full Stack con más de 6 años de experiencia en desarrollo, mantenimiento y optimización de aplicaciones web, sitios corporativos y plataformas de comercio electrónico.
             </p>
             <p>
-              También trabajo con JavaScript, MySQL, Git, SSH y tecnologías
-              complementarias como React, Next.js, Angular y Laravel.
+              Cuento con experiencia en PHP, Laravel, JavaScript, React, Next.js, MySQL y SQL Server, desarrollando funcionalidades personalizadas, integraciones mediante APIs REST, interfaces administrativas y reportes.
+            </p>
+            <p>
+              Estoy especializado en WordPress y WooCommerce, con experiencia en desarrollo de temas y plugins, integraciones, optimización de rendimiento y resolución de incidencias en producción.
+            </p>
+            <p>
+              También he participado en proyectos empresariales con ASP.NET Web Forms y continúo ampliando mis conocimientos en arquitectura de software, automatización de procesos y sistemas empresariales.
             </p>
           </div>
           <div
@@ -46,7 +48,7 @@ export const HomeAbout = (props: IProps) => {
               src={"/images/portfolio/profile-laptop--compress.webp"}
               width={165}
               height={89}
-              alt="Home student"
+              alt=""
               className={cn(
                 "hidden",
                 "mx-auto mt-8 w-full max-w-[180px] px-1 opacity-15",
@@ -82,8 +84,8 @@ export const HomeAbout = (props: IProps) => {
                           <skillCategory.Icon className="text-lg text-jc-blue-1" />
                           <Title
                             text={skillCategory.title}
-                            variant="h5"
-                            className="text-base text-jc-dark-4 md:text-[20px]"
+                            variant="h4"
+                            className="text-base text-jc-dark-5 md:text-[20px]"
                           />
                         </div>
                         <Skills
@@ -97,8 +99,8 @@ export const HomeAbout = (props: IProps) => {
                 </div>
 
                 <div>
-                  <p className="mb-4 font-raleway text-xs font-bold uppercase tracking-[0.24em] text-jc-gray-3 dark:text-jc-white-1/70 md:text-sm">
-                    Herramientas y complementarias
+                  <p className="mb-4 font-raleway text-xs font-bold uppercase tracking-[0.24em] text-jc-dark-5 dark:text-jc-white-1/80 md:text-sm">
+                    Herramientas y conocimientos complementarios
                   </p>
                   <ul className="grid gap-4 lg:grid-cols-2 lg:gap-5">
                     {secondarySkillCategories.map((skillCategory) => (
@@ -110,8 +112,8 @@ export const HomeAbout = (props: IProps) => {
                           <skillCategory.Icon className="text-base text-jc-gray-3 dark:text-jc-white-1/80" />
                           <Title
                             text={skillCategory.title}
-                            variant="h5"
-                            className="text-sm text-jc-dark-4 md:text-[17px]"
+                            variant="h4"
+                            className="text-sm text-jc-dark-5 md:text-[17px]"
                           />
                         </div>
                         <Skills
@@ -119,6 +121,23 @@ export const HomeAbout = (props: IProps) => {
                           className="mt-3"
                           variant="secondary"
                         />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="mb-4 font-raleway text-xs font-bold uppercase tracking-[0.24em] text-jc-dark-5 dark:text-jc-white-1/80 md:text-sm">
+                    Experiencia puntual y conocimientos en formación
+                  </p>
+                  <ul className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+                    {formationCategories.map((skillCategory) => (
+                      <li key={skillCategory.id} className="rounded-2xl border border-jc-dark-4/20 bg-jc-dark-4/5 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                        <div className="flex items-center gap-2">
+                          <skillCategory.Icon className="text-lg text-jc-dark-5 dark:text-jc-white-1" aria-hidden="true" />
+                          <Title text={skillCategory.title} variant="h4" className="text-base text-jc-dark-5 md:text-[18px]" />
+                        </div>
+                        <Skills dataSkills={skillCategory.skills} className="mt-3" variant="secondary" />
                       </li>
                     ))}
                   </ul>

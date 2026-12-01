@@ -5,11 +5,12 @@ type typeUIReducer =
   | "UI - Close Sidebar"
   | "UI - Open Modal"
   | "UI - Close Modal"
-  | "UI - Change Carrousel";
+  | "UI - Change Carrousel"
+  | "UI - Change Visible Projects";
 
 interface IAction {
   type: typeUIReducer;
-  payload?: boolean | number;
+  payload?: boolean | number | number[];
 }
 
 export const UIReducer: React.Reducer<UIState, IAction> = (state, action) => {
@@ -24,6 +25,8 @@ export const UIReducer: React.Reducer<UIState, IAction> = (state, action) => {
       return { ...state, modalCarrouselOpen: false };
     case "UI - Change Carrousel":
       return { ...state, projectIndexActive: action.payload as number };
+    case "UI - Change Visible Projects":
+      return { ...state, projectVisibleIds: action.payload as number[] };
     default:
       return state;
   }

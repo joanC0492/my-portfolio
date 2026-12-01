@@ -11,7 +11,7 @@ interface IProps {
   className?: string;
 }
 export const TemplateMain = ({ children, className = "" }: IProps) => {
-  const { sideMenuOpen, modalCarrouselOpen } = useUIContext();
+  const { sideMenuOpen, modalCarrouselOpen, closeSideMenu } = useUIContext();
   return (
     <>
       <main className={className}>
@@ -20,7 +20,7 @@ export const TemplateMain = ({ children, className = "" }: IProps) => {
         {children}
         <Footer />
       </main>
-      {sideMenuOpen && <ModalLayer />}
+      {sideMenuOpen && <ModalLayer onClick={closeSideMenu} />}
       {modalCarrouselOpen && <ProjectCarrousel />}
     </>
   );

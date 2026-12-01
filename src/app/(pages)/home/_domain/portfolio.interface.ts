@@ -23,6 +23,21 @@ export interface IDataSkills {
   title: string;
   Icon: IconType;
   skills: ISkills[];
+  group?: "principal" | "herramientas" | "formacion";
+}
+
+export type ProjectCategory =
+  | "Full Stack"
+  | "Frontend"
+  | "Backend"
+  | "WordPress"
+  | "E-commerce"
+  | "Automatización";
+
+export interface ICurriculum {
+  id: "wordpress" | "fullstack" | "frontend" | "backend";
+  label: string;
+  href?: string;
 }
 
 export interface IProjectPageImage {
@@ -35,9 +50,14 @@ export interface IDataProjects {
   id: number;
   company: string;
   stack: string;
-  img: string;
+  img?: string;
   link: string;
-  viewMode: "external" | "image";
+  viewMode: "external" | "image" | "detail";
+  categories: ProjectCategory[];
+  private?: boolean;
+  features?: string[];
+  integrations?: string[];
+  architecture?: string;
   pageImage?: IProjectPageImage;
   pageLink?: string;
   description: string;

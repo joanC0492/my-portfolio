@@ -74,4 +74,4 @@ Página de búsqueda de vacantes del sitio web de Veblen
 
 ## Estado
 
-Contenido aprobado, imágenes pendientes.
+Contenido editorial aprobado previamente; las imágenes públicas ya existen y están conectadas en `portfolio.data.ts`.

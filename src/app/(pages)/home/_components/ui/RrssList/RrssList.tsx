@@ -11,11 +11,12 @@ export const RrssList = ({ className = "" }: IProps) => {
         <li key={item.id}>
           <a
             href={item.url}
-            target="_blank"
+            target={item.url.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
-            className="text-2xl"
+            aria-label={item.url.startsWith("mailto:") ? "Enviar correo electrónico" : item.url.includes("linkedin") ? "Ver perfil de LinkedIn" : "Ver perfil de GitHub"}
+            className="text-2xl rounded text-jc-blue-1 hover:text-jc-dark-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-jc-blue-1 dark:text-blue-300 dark:hover:text-white"
           >
-            <item.Icon />
+            <item.Icon aria-hidden="true" />
           </a>
         </li>
       ))}

@@ -1,6 +1,6 @@
 # Arquitectura y funcionamiento actual
 
-**Última revisión:** 2026-09-14. **Base:** archivos presentes en el árbol de trabajo, incluidos cambios locales sin commit.
+**Última revisión:** 2026-12-01. **Base:** código y recursos del árbol de trabajo tras la actualización del portafolio. Las comprobaciones ejecutadas se registran en [mantenimiento](08-mantenimiento.md).
 
 Estos documentos explican cómo funciona hoy el portafolio. Usan una organización ligera inspirada en especificaciones: propósito, archivos, comportamiento, escenarios y límites. No se ha instalado OpenSpec ni se afirma compatibilidad con su herramienta; la estructura elegida es Markdown dentro de `docs/arquitectura/`.
 

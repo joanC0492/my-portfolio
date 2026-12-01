@@ -9,8 +9,13 @@
   body {
     @apply font-roboto;
   }
-  input:focus-visible {
-    outline: none;
+  [id] { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 @layer components {

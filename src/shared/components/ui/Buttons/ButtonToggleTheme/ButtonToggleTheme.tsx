@@ -18,7 +18,7 @@ export const ButtonToggleTheme = ({ className = "" }: IProps) => {
   return (
     <button
       className={cn(
-        `group/switch relative rounded-xl block w-12 h-6 shrink-0 bg-[#8e96aa23] border-[#c2c2c4] border border-solid transition-colors duration-[250ms]`,
+        `group/switch relative rounded-xl block w-12 h-6 shrink-0 bg-[#8e96aa23] border-[#c2c2c4] border border-solid transition-colors duration-[250ms] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-jc-blue-1`,
         `dark:border-[#3c3f44] dark:bg-[#65758528]`,
         className
       )}

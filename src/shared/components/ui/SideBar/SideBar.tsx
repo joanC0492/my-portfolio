@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import {
   IoHomeOutline,
   IoPersonOutline,
@@ -48,15 +49,25 @@ export const SideBar = () => {
   const { sideMenuOpen, closeSideMenu } = useUIContext();
   const { activeLink, isScrolled, scrollToSection } = useScrollSpy(sectionIds);
 
+  useEffect(() => {
+    if (!sideMenuOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeSideMenu();
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [sideMenuOpen, closeSideMenu]);
+
   return (
     <aside
+      id="site-sidebar"
       className={cn(
-        "h-screen fixed left-0 top-0 bottom-0 z-40 bg-white w-[300px] flex items-center justify-center transition-all duration-[250ms] -translate-x-[300px]",
+        "h-screen fixed left-0 top-0 bottom-0 z-40 bg-white w-[300px] invisible flex items-center justify-center transition-all duration-[250ms] -translate-x-[300px]",
         "dark:bg-jc-gray-1",
         "dark:lg:bg-transparent",
-        sideMenuOpen && "translate-x-0",
+        sideMenuOpen && "visible translate-x-0",
         isScrolled && "",
-        "lg:bg-transparent lg:translate-x-0 lg:w-0"
+        "lg:visible lg:bg-transparent lg:translate-x-0 lg:w-0"
       )}
     >
       <ul
@@ -68,18 +79,18 @@ export const SideBar = () => {
         {dataSideBar.map(({ id, text, Icon, path }) => (
           <li
             key={id}
-            onClick={() => scrollToSection(path)}
             className="lg:w-fit"
           >
             <button
               className={cn(
                 "group w-full bg-jc-white-1 text-jc-dark-1 rounded-3xl px-5 py-3.5 transition-colors duration-200",
-                "hover:bg-jc-blue-1 hover:text-white",
+                "hover:bg-jc-blue-1 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1",
                 activeLink === path && "bg-jc-blue-1 text-white",
                 "lg:transition-all lg:duration-[250ms] lg:w-[52px] lg:h-[52px] lg:overflow-hidden lg:rounded-full lg:px-0 lg:py-0",
                 "lg:hover:w-full"
               )}
-              onClick={closeSideMenu}
+              aria-current={activeLink === path ? "location" : undefined}
+              onClick={() => { scrollToSection(path); closeSideMenu(); }}
             >
               <div className={cn("flex items-center lg:w-[155px]")}>
                 <Icon className={cn("text-lg", "lg:w-[52px]")} />

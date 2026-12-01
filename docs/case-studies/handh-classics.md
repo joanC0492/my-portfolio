@@ -24,6 +24,8 @@ También se detectaron inconsistencias en la interacción:
 
 Analicé la estructura de la galería y participé en la implementación de una carga progresiva mediante AJAX. También trabajé en ajustes de interacción entre la imagen principal, las miniaturas, el slider y el popup de vista completa.
 
+La actualización del portafolio destaca además la importación y el procesamiento de información, según la información aportada por el propietario. El caso no atribuye resultados cuantitativos a ese trabajo.
+
 ## Solución
 
 Se creó un endpoint AJAX para recuperar imágenes adicionales y un archivo JavaScript dedicado al comportamiento de la galería.
@@ -54,4 +56,4 @@ Ficha de un vehículo clásico en H&H Classics con galería de imágenes
 
 ## Estado
 
-Contenido aprobado, imágenes pendientes.
+Contenido editorial aprobado previamente; las imágenes públicas ya existen y están conectadas en `portfolio.data.ts`.

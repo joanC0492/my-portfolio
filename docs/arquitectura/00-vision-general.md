@@ -1,80 +1,30 @@
 # Visión general del proyecto
 
-**Última revisión:** 2026-09-15.
+**Última revisión:** 2026-12-01.
 
-## Propósito y alcance
+## Propósito y estructura
 
-El repositorio implementa el portafolio personal de Joan Cochachi. La página principal presenta el perfil profesional, habilidades, experiencia, proyectos y contacto. La interfaz visible se orienta a WordPress y PHP, aunque la metadata global todavía utiliza el posicionamiento anterior de Front End Developer / Freelancer.
+El portafolio presenta a Joan Cochachi como Full Stack & WordPress Developer. La aplicación usa Next.js 14.1.0 con App Router, React 18 y TypeScript; no contiene una API propia, CMS, base de datos ni autenticación. Los proyectos profesionales describen sistemas externos, no integraciones ejecutadas por este sitio.
 
-Es una aplicación Next.js 14.1.0 con React 18 y TypeScript. No hay una API de negocio, base de datos, CMS, autenticación ni formulario de envío implementados en este repositorio. Las menciones a WordPress, WooCommerce, Stripe, Mailchimp y otras plataformas describen trabajos del portafolio; no son integraciones ejecutadas por esta aplicación.
+| Área | Responsabilidad |
+| --- | --- |
+| [`src/app/`](../../src/app/) | Layout, metadata, rutas, robots, sitemap y estilos globales |
+| [`src/app/(pages)/home/`](../../src/app/(pages)/home/) | Secciones, tarjetas, CV, datos y contratos del portafolio |
+| [`src/shared/`](../../src/shared/) | Plantilla, navegación, controles, hook de scroll y URL del sitio |
+| [`src/store/`](../../src/store/) | Context de interfaz y `next-themes`; Redux sigue sin integración funcional |
+| [`public/`](../../public/) | Imágenes, imagen social y PDF accesibles por URL |
+| [`docs/case-studies/`](../case-studies/) | Contenido editorial; no se carga automáticamente en la web |
 
-## Mapa de carpetas
+`(pages)` no forma parte de la URL y `home` no tiene página propia. [`page.tsx`](../../src/app/(pages)/page.tsx) compone Hero, About, Experience, Projects y Contact. [`portfolio.data.ts`](../../src/app/(pages)/home/_data/portfolio.data.ts) alimenta esas secciones, el modal, `/portafolio/[slug]` y el sitemap. El estado del modal conserva el **ID** del proyecto, nunca su índice en el array.
 
-```text
-my-portfolio/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx, globals.scss, favicon.ico
-│   │   ├── robots.ts, sitemap.ts
-│   │   └── (pages)/
-│   │       ├── page.tsx                  → /
-│   │       ├── home/
-│   │       │   ├── _components/          → secciones y UI del portafolio
-│   │       │   ├── _data/                → contenido local
-│   │       │   └── _domain/              → interfaces TypeScript
-│   │       └── portafolio/[slug]/page.tsx
-│   ├── shared/                          → plantilla, UI, hooks y configuración
-│   └── store/                           → Context activo y esqueletos de estado
-├── public/                              → imágenes y PDFs accesibles por URL
-├── tests/                               → pruebas del destino de proyectos con Node.js
-├── docs/
-│   ├── arquitectura/                    → documentación técnica viva
-│   ├── case-studies/                    → contenido editorial de seis casos
-│   ├── superpowers/plans/               → plan de esta entrega documental
-│   └── portfolio-audit-and-plan.md       → auditoría y checkpoints anteriores
-├── AGENTS.md                            → instrucciones de mantenimiento
-└── archivos de dependencias y configuración
-```
+## Comportamiento comprobable
 
-`(pages)` agrupa rutas sin aparecer en la URL. `home` no contiene `page.tsx`: no existe una página `/home`. Las carpetas privadas `_components`, `_data` y `_domain` organizan el módulo.
+- Hay **18 proyectos**: siete destacados y once en «Otros proyectos»; 16 tienen `pageLink`. El sistema bancario es el único proyecto privado y se muestra con un icono genérico, sin captura ni enlace del cliente.
+- Hay siete experiencias; la línea de tiempo muestra todas y coloca FREELANCE, vigente, primero.
+- El selector de CV ofrece los PDF de WordPress y Full Stack disponibles. Frontend y Backend aparecen como pendientes sin enlaces.
+- Los filtros se derivan de categorías presentes. `Automatización` pertenece al contrato, pero no aparece hasta que haya un proyecto publicado con esa categoría.
+- El detalle técnico muestra solo secciones con información disponible y conserva las capturas públicas. Los casos editoriales y los datos TypeScript requieren sincronización manual.
 
-## Flujo de renderizado y datos
+## Límites
 
-```mermaid
-flowchart TD
-  Layout[RootLayout: fuentes, metadata y providers] --> Home[HomePage: ruta /]
-  Layout --> Detail[Ruta /portafolio/slug]
-  Home --> Template[TemplateMain]
-  Template --> Sections[Hero, About, Experience, Projects, Contact]
-  Template --> Shared[Header, SideBar, Footer y overlays]
-  Data[portfolio.data.ts] --> Sections
-  Data --> Carousel[ProjectCarrousel]
-  Data --> Detail
-  Data --> Sitemap[sitemap.ts]
-  Template --> Carousel
-  UI[UIContext y UIReducer] --> Shared
-  UI --> Carousel
-  Theme[next-themes] --> Shared
-```
-
-Las páginas y secciones sin `use client` parten del modelo de componentes de servidor de App Router. `TemplateMain`, `ProjectItem`, los providers y los controles interactivos delimitan partes cliente. Un archivo sin `use client` también puede incorporarse al cliente si lo importa un componente cliente; por ejemplo, el carrusel se importa desde `TemplateMain`.
-
-Los componentes reciben contenido de los arrays locales. La interacción modifica Context en memoria; no guarda proyectos en un servidor. El tema se delega a `next-themes`.
-
-## Dependencias entre áreas
-
-- La home compone la plantilla compartida y las secciones específicas.
-- `shared/components/template/TemplateMain.tsx` importa el carrusel de la home: la plantilla compartida tiene una dependencia concreta del portafolio.
-- La ruta de detalle y el sitemap importan los mismos datos que la home.
-- Las interfaces tipan los datos durante desarrollo. `project-view.ts` valida la configuración mínima del destino y las dimensiones de la captura antes de mostrar enlaces.
-- Los `index.ts` reexportan símbolos para simplificar imports; no constituyen capas de servicios adicionales.
-
-## Límites principales observados
-
-- Hay 17 proyectos: seis casos destacados y once proyectos anteriores. Quince tienen slug interno.
-- Los datos de los casos incluyen textos extensos, pero la ruta de detalle solo renderiza una imagen.
-- Siete experiencias están definidas; el agrupamiento actual solo muestra las primeras seis.
-- El estado Redux, un provider global y un reducer global son esqueletos sin uso funcional.
-- Hay pruebas automatizadas del destino de proyectos en `tests/project-view.test.cjs`, ejecutables con Node.js y la dependencia TypeScript local. No hay una auditoría integral de rendimiento o accesibilidad.
-
-Fuentes principales: [página principal](../../src/app/(pages)/page.tsx), [layout](../../src/app/layout.tsx), [datos](../../src/app/(pages)/home/_data/portfolio.data.ts), [package.json](../../package.json). Los detalles y sus escenarios se distribuyen en las guías siguientes.
+Las URLs externas pueden cambiar después de la revisión. Los textos de casos conservan los matices documentados: por ejemplo, Veblen describe una solución propuesta, no una implementación validada. No se publican métricas ni recursos internos del proyecto bancario. La aplicación mantiene datos locales; añadir JCC Real Estate exige documentarlo antes en el catálogo.

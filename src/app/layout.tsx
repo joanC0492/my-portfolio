@@ -17,15 +17,16 @@ const open_sans = Open_Sans({
 });
 
 const siteUrl = getSiteUrlObjectOrThrow();
-const ogImage = "/images/portfolio/case-studies/movemybike-cover-1200x675.webp";
-const defaultTitle = "JC | Front End Developer | Freelancer";
+const ogImage = "/images/portfolio/joan-cochachi-og.png";
+const defaultTitle = "Joan Cochachi | Full Stack & WordPress Developer";
 const defaultDescription =
-  "Hola ! Soy Joan, disfruto desarrollar sitios web implementando tecnologías eficientes y modernas. Una de mis mayores motivaciones es aprender.";
+  "Desarrollador Full Stack especializado en PHP y WordPress, con experiencia en Laravel, React, APIs REST, SQL Server y comercio electrónico.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: defaultTitle,
   description: defaultDescription,
+  authors: [{ name: "Joan Cochachi" }],
   alternates: {
     canonical: "/",
   },
@@ -33,14 +34,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_PE",
     url: "/",
-    title: defaultTitle,
+    title: "Joan Cochachi — Full Stack & WordPress Developer",
     description: defaultDescription,
     images: [
       {
         url: ogImage,
         width: 1200,
-        height: 675,
-        alt: "Joan Cochachi - WordPress & PHP Developer",
+        height: 630,
+        alt: "Joan Cochachi — Full Stack & WordPress Developer",
       },
     ],
   },

@@ -21,17 +21,19 @@ export const ButtonToggleSideBar = ({ className = "" }: IProps) => {
   return (
     <button
       className={cn(
-        "group transition-all duration-[250ms] rounded-md p-1",
+        "group transition-all duration-[250ms] rounded-md p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1",
         "dark:hover:bg-gray-700",
         "lg:hidden",
         className
       )}
       type="button"
       aria-label={sideMenuOpen ? "Cerrar menú" : "Abrir menú"}
+      aria-expanded={sideMenuOpen}
+      aria-controls="site-sidebar"
       onClick={handleToggleMenu}
     >
       <RxHamburgerMenu className={`text-2xl ${sideMenuOpen ? "hidden" : ""}`} />
-      <RxCross2 className={`text-2xl text-white ${sideMenuOpen ? "" : "hidden"}`} />
+      <RxCross2 className={`text-2xl text-jc-dark-5 dark:text-white ${sideMenuOpen ? "" : "hidden"}`} />
     </button>
   );
 };

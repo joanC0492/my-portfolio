@@ -1,6 +1,21 @@
 # Mantenimiento de la documentación y verificación
 
-**Última revisión:** 2026-09-15.
+**Última revisión:** 2026-12-01.
+
+## Verificación de la actualización integral (2026-12-01)
+
+- `npm run lint`: terminó sin errores ni advertencias.
+- `npx --no-install tsc --noEmit`: terminó sin errores.
+- `node --test tests/project-view.test.cjs`: 21 pruebas aprobadas, 0 fallidas. Las nuevas pruebas cubren destino privado, categorías visibles y filtro múltiple.
+- `$env:SITE_URL='https://joancochachi.dev'; npm run build`: terminó correctamente y generó la home, 16 detalles, robots y sitemap. Browserslist indicó que su base `caniuse-lite` está desactualizada; no se actualizaron dependencias por esta entrega.
+- Prueba HTTP local del build: 17 entradas del sitemap respondieron 200; los dos PDF habilitados y la imagen OG respondieron 200 con tipos esperados; slug inexistente respondió 404. Se comprobó título/canonical, robots, ausencia del filtro Automatización y ausencia del nombre del cliente en el HTML del caso privado.
+- Se comprobaron los enlaces relativos de los Markdown del repositorio (README, guías, casos y guía de recursos): 0 enlaces locales rotos. `git diff --check` no informó errores de espacios; solo avisos de conversión LF/CRLF del entorno.
+- `.env` conservó su hash SHA-256, quedó excluido por `/.env` y se retiró del índice sin borrar el archivo. Un barrido de nombres sensibles en `public/` y patrones de credenciales en `src/` y recursos de texto públicos no encontró coincidencias.
+- Una revisión independiente de lectura detectó tres riesgos de foco: menú móvil cerrado, selector de CV al salir con Tab y enlace del modal desmontado al cambiar de proyecto. Se corrigieron en sus componentes; la falta de navegador automatizable impide afirmar una prueba interactiva posterior.
+
+**No comprobado visualmente:** la herramienta de navegador no pudo conectarse a su servicio local y el lanzamiento de Chrome headless fue bloqueado en este entorno. Por ello no se afirma haber probado interacciones con teclado o puntero, contraste medido, responsive visual ni ausencia de errores de consola. Se intentó consultar varios destinos externos, pero algunos bloquearon la herramienta o devolvieron respuestas de protección; la validez de todos los enlaces externos requiere revisión manual. Un `next dev` que ya estaba abierto compartía `.next` con la compilación y produjo respuestas 500 temporales; se detuvo para compilar sin competencia y se restauró en el puerto 3000 después de las pruebas HTTP.
+
+Las secciones fechadas a continuación registran revisiones **históricas** y no describen por sí solas el estado actual. Para el comportamiento vigente, consultar las guías 00–07 y el código.
 
 ## Regla de trabajo
 
