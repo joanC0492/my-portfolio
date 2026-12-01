@@ -18,14 +18,14 @@ export const HomeHero = (props: IProps) => {
         className={cn(
           "opacity-25 -left-16",
           "md:left-16",
-          "lg:top-1/2 lg:left-1/2 lg:translate-x-[calc(50%-35rem)] lg:-translate-y-1/2"
+          "lg:top-1/2 lg:left-1/2 lg:translate-x-[calc(50%-35rem)] lg:-translate-y-1/2",
         )}
       />
       <div className={cn("h-full grid items-center", "lg:grid-cols-12")}>
         <div
           className={cn(
             "text-center",
-            "lg:text-left lg:col-start-2 lg:col-span-6"
+            "lg:text-left lg:col-start-2 lg:col-span-6",
           )}
         >
           <Title
@@ -37,7 +37,7 @@ export const HomeHero = (props: IProps) => {
             className={cn(
               "text-xl/none font-raleway font-semibold tracking-wider text-jc-blue-1",
               "lg:text-[26px]/none lg:mt-6",
-              "dark:text-jc-gray-2"
+              "dark:text-jc-gray-2",
             )}
           >
             WordPress & PHP Developer
@@ -49,7 +49,7 @@ export const HomeHero = (props: IProps) => {
           </p>
           <RrssList className="mt-6 lg:justify-start" />
           <ButtonPrimary
-            href="/docs/curriculum-joan-omar-cochachi-chiuyari-2026.pdf?v=1"
+            href={`/docs/cv-fullstack-joan-omar-cochachi-chiuyari-${new Date().getFullYear()}.pdf?v=1`}
             text="DESCARGA MI CV"
             target="_blank"
             className="mt-6"
