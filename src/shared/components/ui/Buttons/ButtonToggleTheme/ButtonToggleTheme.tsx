@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "@/shared/components/my-icons";
 import { cn } from "@/shared/helpers";
@@ -7,10 +8,14 @@ interface IProps {
   className?: string;
 }
 export const ButtonToggleTheme = ({ className = "" }: IProps) => {
+  const [mounted, setMounted] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
   const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-  const themeLabel =
-    nextTheme === "dark" ? "Activar tema oscuro" : "Activar tema claro";
+  const themeLabel = mounted
+    ? nextTheme === "dark" ? "Activar tema oscuro" : "Activar tema claro"
+    : "Cambiar tema";
+
+  useEffect(() => setMounted(true), []);
 
   const changedTheme = (): void =>
     setTheme(resolvedTheme === "dark" ? "light" : "dark");

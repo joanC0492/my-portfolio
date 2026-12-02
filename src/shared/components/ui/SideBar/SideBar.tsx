@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   IoHomeOutline,
   IoPersonOutline,
@@ -46,6 +47,8 @@ const dataSideBar = [
 const sectionIds = dataSideBar.map((item) => item.path);
 
 export const SideBar = () => {
+  const pathname = usePathname();
+  const router = useRouter();
   const { sideMenuOpen, closeSideMenu } = useUIContext();
   const { activeLink, isScrolled, scrollToSection } = useScrollSpy(sectionIds);
 
@@ -57,6 +60,15 @@ export const SideBar = () => {
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
   }, [sideMenuOpen, closeSideMenu]);
+
+  const goToSection = (path: string) => {
+    closeSideMenu();
+    if (pathname === "/") {
+      scrollToSection(path);
+    } else {
+      router.push(`/#${path}`);
+    }
+  };
 
   return (
     <aside
@@ -85,12 +97,12 @@ export const SideBar = () => {
               className={cn(
                 "group w-full bg-jc-white-1 text-jc-dark-1 rounded-3xl px-5 py-3.5 transition-colors duration-200",
                 "hover:bg-jc-blue-1 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1",
-                activeLink === path && "bg-jc-blue-1 text-white",
+                pathname === "/" && activeLink === path && "bg-jc-blue-1 text-white",
                 "lg:transition-all lg:duration-[250ms] lg:w-[52px] lg:h-[52px] lg:overflow-hidden lg:rounded-full lg:px-0 lg:py-0",
                 "lg:hover:w-full"
               )}
-              aria-current={activeLink === path ? "location" : undefined}
-              onClick={() => { scrollToSection(path); closeSideMenu(); }}
+              aria-current={pathname === "/" && activeLink === path ? "location" : undefined}
+              onClick={() => goToSection(path)}
             >
               <div className={cn("flex items-center lg:w-[155px]")}>
                 <Icon className={cn("text-lg", "lg:w-[52px]")} />

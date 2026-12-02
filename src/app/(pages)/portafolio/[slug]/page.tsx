@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaBuildingColumns } from "react-icons/fa6";
+import { TemplateMain } from "@/shared/components/template";
 import { dataProjects } from "../../home/_data";
 import { isValidPageImage } from "../../home/_domain/project-view";
 
@@ -65,9 +66,10 @@ export default function PortafolioPage({ params }: Props) {
   const hasTechnicalContent = Boolean(project.context || project.problem || project.role || project.solution || project.features?.length);
 
   return (
-    <main className="min-h-screen bg-white px-4 py-10 font-open-sans text-jc-dark-5 dark:bg-jc-gray-1 dark:text-white sm:px-8">
+    <TemplateMain className="bg-white dark:bg-jc-gray-1">
+    <div className="min-h-screen px-4 pb-10 pt-28 font-open-sans text-jc-dark-5 dark:text-white sm:px-8">
       <article className="mx-auto max-w-5xl">
-        <Link href="/#portfolio" className="rounded font-semibold text-jc-blue-1 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-jc-blue-1 dark:text-blue-300">← Volver al portafolio</Link>
+        <Link href="/#portfolio" className="rounded font-semibold text-jc-blue-1 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-jc-blue-1 dark:text-white">← Volver al portafolio</Link>
         <header className="mt-8">
           <div className="flex flex-wrap gap-2">{project.categories.map((category) => <span key={category} className="rounded-full bg-jc-blue-1/10 px-3 py-1 text-sm font-semibold text-jc-blue-1 dark:text-blue-300">{category}</span>)}{project.private && <span className="rounded-full bg-jc-dark-4/10 px-3 py-1 text-sm dark:bg-white/10">Proyecto privado</span>}</div>
           <h1 className="mt-4 font-raleway text-3xl font-bold sm:text-4xl">{title}</h1>
@@ -86,10 +88,11 @@ export default function PortafolioPage({ params }: Props) {
           </>
         ) : project.description && <div className="mt-6 max-w-3xl leading-7 [&_a]:underline" dangerouslySetInnerHTML={{ __html: project.description }} />}
         <section className="mt-8"><h2 className="mb-3 font-raleway text-2xl font-bold">Tecnologías</h2><ul className="flex flex-wrap gap-2">{(project.technologies || project.stack.split("|").map((item) => item.trim())).map((tech) => <li key={tech} className="rounded border border-jc-dark-4/20 px-3 py-1 text-sm dark:border-white/20">{tech}</li>)}</ul></section>
-        {publicUrl && <p className="mt-8"><a href={publicUrl} target="_blank" rel="noopener noreferrer" className="rounded font-semibold text-jc-blue-1 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-jc-blue-1 dark:text-blue-300">Visitar sitio público</a></p>}
+        {publicUrl && <p className="mt-8"><a href={publicUrl} target="_blank" rel="noopener noreferrer" className="rounded font-semibold text-jc-blue-1 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-jc-blue-1 dark:text-white">Visitar sitio público</a></p>}
         {project.private && <p className="mt-8 rounded-lg bg-jc-blue-1/5 p-4 text-sm dark:bg-white/5">Por confidencialidad, este caso no incluye capturas internas, código, enlaces privados ni datos del cliente.</p>}
         {image ? <section className="mt-10"><h2 className="mb-4 font-raleway text-2xl font-bold">{pageImage ? "Captura pública" : "Imagen de presentación"}</h2><Image src={image} alt={project.alt || `Vista pública de ${project.company}`} width={pageImage?.width || 1200} height={pageImage?.height || 675} sizes="(max-width: 1024px) 100vw, 1024px" className="block h-auto w-full rounded-lg" /></section> : <div className="mt-10 flex aspect-video items-center justify-center rounded-lg bg-jc-blue-1/10 dark:bg-white/5" role="img" aria-label="Representación genérica de un sistema empresarial privado"><FaBuildingColumns className="text-7xl text-jc-blue-1 dark:text-blue-300" aria-hidden="true" /></div>}
       </article>
-    </main>
+    </div>
+    </TemplateMain>
   );
 }

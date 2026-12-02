@@ -15,7 +15,7 @@ El portafolio presenta a Joan Cochachi como Full Stack & WordPress Developer. La
 | [`public/`](../../public/) | Imágenes, imagen social y PDF accesibles por URL |
 | [`docs/case-studies/`](../case-studies/) | Contenido editorial; no se carga automáticamente en la web |
 
-`(pages)` no forma parte de la URL y `home` no tiene página propia. [`page.tsx`](../../src/app/(pages)/page.tsx) compone Hero, About, Experience, Projects y Contact. [`portfolio.data.ts`](../../src/app/(pages)/home/_data/portfolio.data.ts) alimenta esas secciones, el modal, `/portafolio/[slug]` y el sitemap. El estado del modal conserva el **ID** del proyecto, nunca su índice en el array.
+`(pages)` no forma parte de la URL y `home` no tiene página propia. [`page.tsx`](../../src/app/(pages)/page.tsx) compone Hero, About, Experience, Projects y Contact. La home y los detalles `/portafolio/[slug]` usan `TemplateMain` para mostrar Header, navegación lateral y Footer; en un detalle, la navegación lateral regresa a las anclas de la home. [`portfolio.data.ts`](../../src/app/(pages)/home/_data/portfolio.data.ts) alimenta esas secciones, el modal, los detalles y el sitemap. El estado del modal conserva el **ID** del proyecto, nunca su índice en el array.
 
 ## Comportamiento comprobable
 

@@ -11,7 +11,7 @@
 | [`robots.ts`](../../src/app/robots.ts) | Permite indexar y apunta al sitemap según `SITE_URL` |
 | [`sitemap.ts`](../../src/app/sitemap.ts) | Incluye `/` y cada `pageLink`, incluido el caso bancario con nombre público genérico |
 
-La ruta de proyecto devuelve 404 para un slug inexistente. Conserva `pageImage` cuando es válida y, en caso contrario, usa `heroImage || coverImage || img`; si no hay imagen, presenta un icono genérico. Muestra contexto, problema, participación, funcionalidades, solución, arquitectura, integraciones y resultado solo cuando los campos correspondientes existen. El texto de los casos se formatea localmente para párrafos, listas, negritas y código; no se agrega una biblioteca Markdown. Las descripciones HTML heredadas siguen siendo contenido local controlado.
+La ruta de proyecto devuelve 404 para un slug inexistente. Cada detalle válido monta `TemplateMain`, con Header fijo, navegación lateral y Footer; el contenido deja espacio superior para el Header. Conserva `pageImage` cuando es válida y, en caso contrario, usa `heroImage || coverImage || img`; si no hay imagen, presenta un icono genérico. Muestra contexto, problema, participación, funcionalidades, solución, arquitectura, integraciones y resultado solo cuando los campos correspondientes existen. El texto de los casos se formatea localmente para párrafos, listas, negritas y código; no se agrega una biblioteca Markdown. Las descripciones HTML heredadas siguen siendo contenido local controlado.
 
 ## Metadata e indexabilidad
 
@@ -21,8 +21,8 @@ Cada detalle tiene título, descripción sin etiquetas HTML, canonical y Open Gr
 
 ## Escenarios
 
-1. `/portafolio/solgas` conserva la captura pública y muestra participación, funcionalidades y tecnologías. El enlace público lleva a `https://www.solgas.com.pe/verifica-tu-balon`.
+1. `/portafolio/solgas` conserva la captura pública y muestra participación, funcionalidades y tecnologías bajo el Header y antes del Footer. El enlace público lleva a `https://www.solgas.com.pe/verifica-tu-balon`.
 2. `/portafolio/sistema-interno-compensaciones-sector-bancario` muestra el icono genérico y el aviso de confidencialidad, sin imagen o enlace privado.
-3. Un slug inexistente ejecuta `notFound()`. Un proyecto sin `pageLink` no genera ruta ni entrada de sitemap.
+3. Desde un detalle, elegir «Contacto» en la navegación lateral lleva a `/#contact` y cierra el menú móvil. Un slug inexistente ejecuta `notFound()`. Un proyecto sin `pageLink` no genera ruta ni entrada de sitemap.
 
 La disponibilidad real de sitios externos y la indexación por buscadores requieren comprobación fuera de este repositorio. Consultar [configuración](07-configuracion.md) para `SITE_URL` y [datos](03-home-datos-y-dominio.md) para slugs.

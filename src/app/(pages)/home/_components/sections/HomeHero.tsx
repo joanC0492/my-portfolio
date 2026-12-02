@@ -48,7 +48,7 @@ export const HomeHero = (props: IProps) => {
           <RrssList className="mt-6 lg:justify-start" />
           <div className="flex flex-col items-center gap-3 lg:items-start">
             <CurriculumSelector />
-            <a href="#portfolio" className="rounded px-3 py-2 font-open-sans font-semibold text-jc-blue-1 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-jc-blue-1 dark:text-blue-300">
+            <a href="#portfolio" className="flex min-h-12 w-full max-w-[240px] items-center justify-center border border-jc-blue-1 bg-white px-4 font-open-sans text-sm font-semibold text-jc-blue-1 transition-colors hover:bg-jc-blue-1 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1 dark:border-white dark:bg-jc-gray-1 dark:text-white dark:hover:bg-jc-blue-1 motion-reduce:transition-none">
               Ver proyectos
             </a>
           </div>

@@ -49,8 +49,8 @@ export const HomeProjects = (props: IProps) => {
                 aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
                 className={cn(
-                  "rounded-full border border-jc-blue-1 px-4 py-2 font-open-sans text-sm font-semibold text-jc-blue-1 hover:bg-jc-blue-1/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1 dark:border-blue-300 dark:text-blue-300 dark:hover:bg-white/10",
-                  activeCategory === category && "bg-jc-blue-1 text-white hover:bg-jc-blue-1 dark:bg-blue-300 dark:text-jc-gray-1"
+                  "rounded-full border border-jc-blue-1 px-4 py-2 font-open-sans text-sm font-semibold text-jc-blue-1 hover:bg-jc-blue-1/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jc-blue-1 dark:border-white dark:text-white dark:hover:bg-white/10",
+                  activeCategory === category && "bg-jc-blue-1 text-white hover:bg-jc-blue-1 dark:border-jc-blue-1 dark:bg-jc-blue-1 dark:text-white dark:hover:bg-jc-blue-1"
                 )}
               >
                 {category}

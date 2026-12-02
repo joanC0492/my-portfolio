@@ -4,10 +4,9 @@ import { RrssList, Title } from "../ui";
 interface IProps extends React.ComponentPropsWithoutRef<"section"> {}
 export const HomeContact = (props: IProps) => {
   const { className, ...restProps } = props;
-  // py-32
   return (
-    <section className={cn("min-h-[70vh] py-16 container", className)} {...restProps}>
-      <div className={cn("grid h-full", "lg:grid-cols-12 items-center")}>
+    <section className={cn("container flex min-h-svh items-center py-16", className)} {...restProps}>
+      <div className={cn("grid w-full", "lg:grid-cols-12 items-center")}>
         <div className="lg:col-start-2 lg:col-span-10">
           <Title variant="h2" className="text-center" text="CONTACTO" line />
           <div

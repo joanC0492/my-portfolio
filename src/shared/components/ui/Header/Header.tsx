@@ -15,13 +15,17 @@ export const Header = () => {
         )}
       >
         <div className="">
-          <Link href="/" aria-label="Ir al inicio">
+          <Link
+            href="/"
+            aria-label="Ir al inicio"
+            className="inline-block py-2"
+          >
             <Image
               src="/images/logo-jc.webp"
               alt="Logo de Joan Omar Cochachi Chiuyari"
-              width={62}
-              height={62}
-              className="w-[62px] h-auto | lg:w-[72px] | brightness-0 dark:brightness-100"
+              width={82}
+              height={61}
+              className="w-[34px] h-auto | lg:w-[42px] | brightness-0 dark:brightness-100"
             />
           </Link>
         </div>

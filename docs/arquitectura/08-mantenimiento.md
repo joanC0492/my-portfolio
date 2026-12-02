@@ -2,6 +2,23 @@
 
 **Última revisión:** 2026-12-01.
 
+## Enlaces de proyectos (2026-12-01)
+
+- Las tarjetas y el carrusel usan `Link` de Next.js para `/portafolio/[slug]` y `<a>` para URL externas, siempre en la pestaña actual. Los enlaces internos del carrusel llaman a `closeModalCarrousel` antes de navegar. No se modificaron los destinos calculados por `getProjectUrl` ni los datos de proyectos.
+- `npm run lint` y `npx --no-install tsc --noEmit` terminaron sin errores. `node --test tests/project-view.test.cjs` aprobó 21 pruebas. `$env:SITE_URL = 'https://joancochachi.dev'; npm run build` compiló y generó 23 páginas estáticas; Browserslist avisó sobre `caniuse-lite` desactualizada.
+- En navegador local, «Ver captura» de Solgas navegó desde la tarjeta a `/portafolio/solgas` en la misma pestaña. Los enlaces externos y la navegación desde el carrusel no se abrieron durante esta comprobación; los destinos y el cierre del modal se contrastaron con el código.
+
+## Correcciones visuales y navegación (2026-12-01)
+
+- `npm run lint`: terminó sin errores ni advertencias. `npx --no-install tsc --noEmit`: terminó sin errores. `node --test tests/project-view.test.cjs`: 21 pruebas aprobadas y 0 fallidas.
+- `$env:SITE_URL = 'https://joancochachi.dev'; npm run build`: terminó correctamente y generó 23 páginas estáticas, incluidos la home y 16 detalles. Browserslist volvió a advertir que `caniuse-lite` está desactualizada; no se modificaron dependencias.
+- En navegador local se revisaron Hero y Contact en escritorio, Solgas en ambos temas, el caso privado y los filtros a 390 px. El menú móvil de un detalle llevó a `/#portfolio` y se cerró; los controles blancos en modo oscuro y la ausencia de desbordamiento horizontal se comprobaron a 390 × 844 px. Contact midió la altura visible de 844 px y 600 px en los viewports probados.
+- Desde el modal de H&H Classics, «Ver caso técnico» abrió el detalle; se comprobó que el modal desapareció y el documento recuperó el desplazamiento. Una respuesta HTTP local de Solgas devolvió 200 e incluyó Header y Footer. El servidor de desarrollo se detuvo durante el build y se restauró en el puerto 3000 después.
+- Un enlace «Ver proyectos» recibió foco con Tab desde «Descargar CV» y mostró contorno de 2 px. Se inspeccionó visualmente el Footer bajo la captura de Solgas y bajo Contact. Tras fijar su texto blanco en modo oscuro, Solgas mostró fondo `rgb(0, 0, 0)` y texto `rgb(255, 255, 255)` en el Footer. En una carga nueva de la home y otra de Solgas, la consola informó un aviso de hidratación del botón de tema antes de la corrección; tras usar una etiqueta inicial estable, ambas cargas nuevas mostraron cero errores de consola.
+- Se verificaron 60 enlaces locales en las guías revisadas: 0 rotos. `git diff --check` no informó errores de espacios; Git solo avisó sobre la conversión LF/CRLF de este entorno.
+
+**No comprobado en esta entrega:** destinos externos de terceros, indexación real, auditoría integral de contraste ni todos los slugs o tamaños de pantalla. Las verificaciones históricas de las secciones siguientes no se atribuyen a este cambio.
+
 ## Verificación de la actualización integral (2026-12-01)
 
 - `npm run lint`: terminó sin errores ni advertencias.

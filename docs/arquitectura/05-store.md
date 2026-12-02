@@ -15,7 +15,7 @@
 
 La tarjeta fija primero IDs visibles e ID seleccionado, luego abre el modal. Al cerrarlo, el estado permanece en memoria. Si no hay IDs visibles, el carrusel usa el orden completo de `dataProjects` como recuperación. No se persiste este estado en servidor o almacenamiento local.
 
-[`ThemeProvider.tsx`](../../src/store/context/ThemeProvider.tsx) envuelve la app con `next-themes`, atributo `class`, tema inicial oscuro y detección de sistema. Tailwind usa `darkMode: "class"`; el botón existente alterna claro y oscuro.
+[`ThemeProvider.tsx`](../../src/store/context/ThemeProvider.tsx) envuelve la app con `next-themes`, atributo `class`, tema inicial oscuro y detección de sistema. Tailwind usa `darkMode: "class"`; el botón existente alterna claro y oscuro. Durante el renderizado inicial, `ButtonToggleTheme` anuncia «Cambiar tema» tanto en servidor como en cliente; tras montarse, anuncia «Activar tema claro» u «Activar tema oscuro» según el tema resuelto.
 
 Los archivos de `redux/`, `GlobalProvider.tsx` y `GlobalReducer.tsx` siguen siendo esqueletos sin integración funcional. No se introdujo Redux para filtros o CV.
 

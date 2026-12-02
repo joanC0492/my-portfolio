@@ -1,4 +1,6 @@
 "use client";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Header } from "../ui/Header";
 import { SideBar } from "../ui/SideBar";
 import { Footer } from "../ui/Footer";
@@ -11,7 +13,13 @@ interface IProps {
   className?: string;
 }
 export const TemplateMain = ({ children, className = "" }: IProps) => {
-  const { sideMenuOpen, modalCarrouselOpen, closeSideMenu } = useUIContext();
+  const pathname = usePathname();
+  const { sideMenuOpen, modalCarrouselOpen, closeSideMenu, closeModalCarrousel } = useUIContext();
+
+  useEffect(() => {
+    if (pathname !== "/" && modalCarrouselOpen) closeModalCarrousel();
+  }, [pathname, modalCarrouselOpen, closeModalCarrousel]);
+
   return (
     <>
       <main className={className}>
@@ -21,7 +29,7 @@ export const TemplateMain = ({ children, className = "" }: IProps) => {
         <Footer />
       </main>
       {sideMenuOpen && <ModalLayer onClick={closeSideMenu} />}
-      {modalCarrouselOpen && <ProjectCarrousel />}
+      {pathname === "/" && modalCarrouselOpen && <ProjectCarrousel />}
     </>
   );
 };
