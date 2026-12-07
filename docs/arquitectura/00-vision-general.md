@@ -24,7 +24,7 @@ El portafolio presenta a Joan Cochachi como Full Stack & WordPress Developer. La
 - Hay siete experiencias; la línea de tiempo muestra todas y coloca FREELANCE, vigente, primero.
 - El selector de CV ofrece los PDF de WordPress y Full Stack disponibles. Frontend y Backend aparecen como pendientes sin enlaces.
 - Los filtros se derivan de categorías presentes. `Automatización` pertenece al contrato, pero no aparece hasta que haya un proyecto publicado con esa categoría.
-- El detalle técnico muestra solo secciones con información disponible. Las cinco entradas genéricas de Fulltimeforce muestran un icono en lugar de capturas; los demás proyectos conservan sus recursos configurados. Los casos editoriales y los datos TypeScript requieren sincronización manual.
+- El detalle técnico muestra solo secciones con información disponible. Las cinco entradas genéricas de Fulltimeforce usan el logotipo de la empresa como imagen de presentación; los demás proyectos conservan sus recursos configurados. Los casos editoriales y los datos TypeScript requieren sincronización manual.
 
 ## Límites
 

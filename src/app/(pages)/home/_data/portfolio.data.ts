@@ -25,8 +25,8 @@ export const dataCurriculums: ICurriculum[] = [
     label: "Full Stack Developer",
     href: "/docs/cv-fullstack-joan-omar-cochachi-chiuyari-2026.pdf",
   },
-  { id: "frontend", label: "Frontend Developer" },
-  { id: "backend", label: "Backend Developer" },
+  // { id: "frontend", label: "Frontend Developer" },
+  // { id: "backend", label: "Backend Developer" },
 ];
 
 export const dataRrss: IDataRrss[] = [
@@ -280,6 +280,8 @@ export const dataProjects: IDataProjects[] = [
     company: "Fulltimeforce",
     categories: ["WordPress", "Frontend"],
     stack: "WORDPRESS | JAVASCRIPT | GRAVITY FORMS | GOOGLE ADS",
+    img: "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp",
+    alt: "Logotipo de Fulltimeforce",
     link: "",
     pageLink: "seguimiento-conversiones-formularios",
     description:
@@ -293,8 +295,7 @@ export const dataProjects: IDataProjects[] = [
       "Durante mi etapa en Fulltimeforce, colaboré en la mejora de la medición de conversiones de formularios en un sitio WordPress.",
     problem:
       "Los envíos de formularios realizados mediante AJAX no registraban de forma consistente las conversiones correspondientes.",
-    role:
-      "Diagnostiqué el flujo de envío e implementé el seguimiento para registrar conversiones únicamente después de una respuesta exitosa.",
+    role: "Diagnostiqué el flujo de envío e implementé el seguimiento para registrar conversiones únicamente después de una respuesta exitosa.",
     solution:
       "Implementé código JavaScript para asociar los envíos satisfactorios de formularios con sus respectivas conversiones de Google Ads. Validé el comportamiento en el navegador y en las solicitudes de red.",
     result:
@@ -319,6 +320,8 @@ export const dataProjects: IDataProjects[] = [
       "Procesamiento de información",
     ],
     stack: "WORDPRESS | PHP | JAVASCRIPT | AJAX",
+    img: "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp",
+    alt: "Logotipo de Fulltimeforce",
     link: "",
     pageLink: "galerias-dinamicas-wordpress",
     description:
@@ -332,8 +335,7 @@ export const dataProjects: IDataProjects[] = [
       "Durante mi etapa en Fulltimeforce, colaboré en la mejora de galerías multimedia de un sitio WordPress.",
     problem:
       "La carga inicial solicitaba un volumen elevado de imágenes y algunas interacciones de la galería no mantenían sincronizada la selección del usuario.",
-    role:
-      "Analicé la estructura de la galería y participé en la implementación de carga progresiva mediante AJAX. También ajusté la interacción entre la imagen seleccionada, las miniaturas y la vista ampliada.",
+    role: "Analicé la estructura de la galería y participé en la implementación de carga progresiva mediante AJAX. También ajusté la interacción entre la imagen seleccionada, las miniaturas y la vista ampliada.",
     solution:
       "Implementé una solicitud AJAX para cargar imágenes adicionales cuando se necesitan y realicé ajustes en el comportamiento de la galería para mantener sincronizada la imagen seleccionada con su vista ampliada.",
     result:
@@ -359,6 +361,8 @@ export const dataProjects: IDataProjects[] = [
       "Mejoras en funcionalidades de comercio electrónico",
     ],
     stack: "WORDPRESS | WOOCOMMERCE | PHP | MAILCHIMP",
+    img: "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp",
+    alt: "Logotipo de Fulltimeforce",
     link: "",
     pageLink: "tarjetas-regalo-email-marketing",
     description:
@@ -372,8 +376,7 @@ export const dataProjects: IDataProjects[] = [
       "Durante mi etapa en Fulltimeforce, colaboré en la evolución de funcionalidades de comercio electrónico y comunicación por email en WordPress.",
     problem:
       "El flujo de compra necesitaba admitir tarjetas de regalo con campos adicionales, mientras que los formularios requerían una organización clara de sus etiquetas y comunicaciones.",
-    role:
-      "Implementé lógica PHP para adaptar el flujo de tarjetas de regalo en WooCommerce y colaboré en la definición de flujos de formularios, compras y etiquetas en Mailchimp.",
+    role: "Implementé lógica PHP para adaptar el flujo de tarjetas de regalo en WooCommerce y colaboré en la definición de flujos de formularios, compras y etiquetas en Mailchimp.",
     solution:
       "Personalicé la presentación y validación de los campos requeridos para las tarjetas de regalo. Para Mailchimp, propuse una estructura de etiquetas y automatizaciones; los escenarios que requerían confirmación quedaron identificados antes de su implementación.",
     result:
@@ -397,6 +400,8 @@ export const dataProjects: IDataProjects[] = [
     company: "Fulltimeforce",
     categories: ["WordPress"],
     stack: "WORDPRESS | PHP | AJAX | WP_QUERY",
+    img: "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp",
+    alt: "Logotipo de Fulltimeforce",
     link: "",
     pageLink: "gestion-vacantes-wordpress",
     description:
@@ -410,8 +415,7 @@ export const dataProjects: IDataProjects[] = [
       "Durante mi etapa en Fulltimeforce, analicé una propuesta de mejora para la administración y presentación de vacantes en WordPress.",
     problem:
       "La carga inicial y las búsquedas dinámicas podían mostrar resultados inconsistentes y no mantenían los mismos criterios de filtrado y paginación.",
-    role:
-      "Analicé las consultas PHP, los filtros, la paginación y las peticiones AJAX. Definí una estrategia técnica para separar los listados según su estado.",
+    role: "Analicé las consultas PHP, los filtros, la paginación y las peticiones AJAX. Definí una estrategia técnica para separar los listados según su estado.",
     solution:
       "La propuesta consistió en aplicar los mismos criterios de estado y paginación en la carga inicial, las búsquedas y las peticiones AJAX, y actualizar las consultas de las secciones que utilizaban lógica anterior.",
     result:
@@ -479,6 +483,8 @@ export const dataProjects: IDataProjects[] = [
     company: "Fulltimeforce",
     categories: ["WordPress", "Frontend"],
     stack: "WORDPRESS | PHP | REDIRECCIONES | BROWSERSTACK",
+    img: "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp",
+    alt: "Logotipo de Fulltimeforce",
     link: "",
     pageLink: "actualizaciones-sitio-wordpress",
     description:
@@ -492,8 +498,7 @@ export const dataProjects: IDataProjects[] = [
       "Durante mi etapa en Fulltimeforce, colaboré en tareas de mantenimiento y actualización de un sitio corporativo desarrollado con WordPress.",
     problem:
       "Era necesario actualizar rutas, mantener una terminología consistente entre las áreas de navegación y asegurar que las llamadas a la acción llevaran al destino correcto.",
-    role:
-      "Realicé los ajustes en WordPress y comprobé la consistencia de las redirecciones, los enlaces y los textos en distintas áreas del sitio.",
+    role: "Realicé los ajustes en WordPress y comprobé la consistencia de las redirecciones, los enlaces y los textos en distintas áreas del sitio.",
     solution:
       "Configuré una redirección permanente, actualicé los textos de navegación y corregí el destino de una llamada a la acción. Revisé el comportamiento en distintos navegadores y resoluciones.",
     result:

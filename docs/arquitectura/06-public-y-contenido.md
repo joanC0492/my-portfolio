@@ -15,7 +15,7 @@
 | [`joan-cochachi-og.png`](../../public/images/portfolio/joan-cochachi-og.png) | Imagen social estática de 1200 × 630 px con la paleta del sitio |
 | [`public/images/portfolio/`](../../public/images/portfolio/) | Fondo Hero y laptop de About, conservados |
 
-El proyecto bancario no tiene imagen en `public/`: tarjeta, modal y detalle renderizan un icono genérico de `react-icons`. Cinco entradas atribuidas a Fulltimeforce tampoco referencian imágenes ni URLs de clientes y muestran un icono genérico. Sus archivos originales se conservan en `public/` por ahora y siguen accesibles por URL directa; no se usan en las páginas. Las imágenes de los demás casos siguen priorizando `pageImage`; sus dimensiones declaradas deben coincidir con los recursos. La laptop de About sigue oculta con `hidden`.
+[`logotipo-fulltime-force-con-orbita-azul.webp`](../../public/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp) se usa como imagen de las cinco entradas genéricas de Fulltimeforce en tarjetas, modal y páginas internas. El proyecto bancario no tiene imagen en `public/`: tarjeta, modal y detalle renderizan un icono genérico de `react-icons`. Las capturas originales de los casos anonimizados se conservan en `public/` por ahora y siguen accesibles por URL directa; no se usan en las páginas. Las imágenes de los demás casos siguen priorizando `pageImage`; sus dimensiones declaradas deben coincidir con los recursos. La laptop de About sigue oculta con `hidden`.
 
 ## Contenido editorial
 

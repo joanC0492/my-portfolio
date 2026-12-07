@@ -11,6 +11,14 @@
 - `npm run lint` y `npx --no-install tsc --noEmit`: terminaron sin errores. `$env:SITE_URL = 'https://joancochachi.dev'; npm run build`: terminó correctamente y generó 23 páginas estáticas; Browserslist avisó que `caniuse-lite` está desactualizada.
 - Se inspeccionó el HTML estático de las cinco rutas y el sitemap: mantienen la atribución a Fulltimeforce, no contienen nombres o slugs anteriores y el sitemap conserva 17 URLs. No se comprobó el despliegue, la indexación efectiva ni la retirada de resultados ya almacenados por buscadores.
 
+## Logotipo en casos de Fulltimeforce (2026-12-07)
+
+- Las cinco fichas genéricas ahora usan `/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp` como imagen; los componentes existentes la muestran en tarjetas, modal y detalle interno, y la metadata la utiliza como imagen social.
+- El archivo del logotipo fue proporcionado en el árbol de trabajo. No se modificaron ni eliminaron las capturas originales conservadas.
+- `node --test tests/project-view.test.cjs`: 22 pruebas aprobadas, incluida la presencia del logo en los cinco registros; `npm run lint` y `npx --no-install tsc --noEmit`: sin errores.
+- `$env:SITE_URL = 'https://joancochachi.dev'; npm run build`: terminó correctamente y generó 23 páginas estáticas; Browserslist avisó que `caniuse-lite` está desactualizada.
+- Se verificó en el HTML compilado la referencia al logo en las cinco rutas internas y en las tarjetas generadas en la home. No se hizo prueba visual en navegador ni se comprobó el despliegue.
+
 ## Enlaces de proyectos (2026-12-01)
 
 - Las tarjetas y el carrusel usan `Link` de Next.js para `/portafolio/[slug]` y `<a>` para URL externas, siempre en la pestaña actual. Los enlaces internos del carrusel llaman a `closeModalCarrousel` antes de navegar. No se modificaron los destinos calculados por `getProjectUrl` ni los datos de proyectos.

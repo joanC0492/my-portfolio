@@ -92,7 +92,7 @@ test("un filtro admite varias categorías por proyecto sin duplicarlo", () => {
   assert.deepEqual(filterProjects(projects, "Todos").map((item) => item.id), [1, 2]);
 });
 
-test("los casos de Fulltimeforce no exponen marcas, enlaces ni imágenes de clientes", () => {
+test("los casos de Fulltimeforce usan su logo sin exponer datos de clientes", () => {
   const projectIds = [11, 12, 13, 14, 16];
   const formerClientNames = /MoveMyBike|H&H Classics|My Chef Steph|Veblen|Tokenovate/i;
   const projects = projectIds.map((id) =>
@@ -106,7 +106,10 @@ test("los casos de Fulltimeforce no exponen marcas, enlaces ni imágenes de clie
     assert.equal(project.viewMode, "detail");
     assert.equal(project.link, "");
     assert.equal(project.publicUrl, undefined);
-    assert.equal(project.img, undefined);
+    assert.equal(
+      project.img,
+      "/images/portfolio/projects/logotipo-fulltime-force-con-orbita-azul.webp"
+    );
     assert.equal(project.pageImage, undefined);
     assert.equal(project.coverImage, undefined);
     assert.doesNotMatch(JSON.stringify(project), formerClientNames);
