@@ -276,31 +276,29 @@ export const dataResumes: IResume[] = [
 export const dataProjects: IDataProjects[] = [
   {
     id: 11,
-    viewMode: "external",
-    company: "MoveMyBike",
+    viewMode: "detail",
+    company: "Fulltimeforce",
     categories: ["WordPress", "Frontend"],
     stack: "WORDPRESS | JAVASCRIPT | GRAVITY FORMS | GOOGLE ADS",
-    img: "/images/portfolio/case-studies/movemybike-cover-1200x675.webp",
-    link: "https://movemybike.co.uk/",
-    // Enlace a la página del caso de estudio
-    pageLink: "movemybike-conversiones-gravity-forms",
+    link: "",
+    pageLink: "seguimiento-conversiones-formularios",
     description:
-      "Corregí el seguimiento de conversiones de Google Ads en dos formularios de Gravity Forms, asegurando que cada envío exitoso ejecutara la conversión correspondiente.",
+      "Corregí el seguimiento de conversiones asociado a envíos exitosos de formularios en WordPress.",
     type: "case-study",
     featured: false,
     title: "Seguimiento de conversiones",
     summary:
-      "Corregí el seguimiento de conversiones de Google Ads en dos formularios de Gravity Forms, asegurando que cada envío exitoso ejecutara la conversión correspondiente.",
+      "Corregí el seguimiento de conversiones asociado a envíos exitosos de formularios en WordPress.",
     context:
-      "MoveMyBike es el sitio WordPress de una empresa del Reino Unido dedicada al transporte de motocicletas. El proyecto requería restablecer la medición de conversiones asociada a sus principales formularios de captación.",
-    problem: `El seguimiento de conversiones de Google Ads había dejado de ejecutarse correctamente en dos formularios con envío AJAX de Gravity Forms:\n\n- Contact, formulario ID 2.\n- Quick Quote, formulario ID 4.\n\nEsto impedía registrar correctamente las conversiones generadas desde estos formularios.`,
-    role: "Realicé el diagnóstico técnico e implementé la corrección dentro de un child theme de Hello Elementor, manteniendo el código personalizado separado del tema padre para facilitar su mantenimiento y evitar que se perdiera durante futuras actualizaciones.",
-    solution: `Desarrollé un archivo JavaScript específico para el seguimiento de conversiones y escuché el evento \`gform_confirmation_loaded\` después de envíos AJAX exitosos.\n\nSe configuró una conversión independiente para cada formulario:\n\n- Contact ejecuta **Contact Completion**.\n- Quick Quote ejecuta **Quote Completion** únicamente después del envío final exitoso.\n\nLa implementación se validó mediante la consola y la pestaña Network del navegador, comprobando que cada formulario enviara la conversión y el label correspondiente de Google Ads.`,
+      "Durante mi etapa en Fulltimeforce, colaboré en la mejora de la medición de conversiones de formularios en un sitio WordPress.",
+    problem:
+      "Los envíos de formularios realizados mediante AJAX no registraban de forma consistente las conversiones correspondientes.",
+    role:
+      "Diagnostiqué el flujo de envío e implementé el seguimiento para registrar conversiones únicamente después de una respuesta exitosa.",
+    solution:
+      "Implementé código JavaScript para asociar los envíos satisfactorios de formularios con sus respectivas conversiones de Google Ads. Validé el comportamiento en el navegador y en las solicitudes de red.",
     result:
-      "El seguimiento de conversiones volvió a ejecutarse correctamente en ambos formularios y quedó validado técnicamente mediante las herramientas del navegador.",
-    alt: "Sitio web de MoveMyBike con formularios de contacto y cotización en WordPress",
-    coverImage: "/images/portfolio/case-studies/movemybike-cover-1200x675.webp",
-    publicUrl: "https://movemybike.co.uk/",
+      "El seguimiento quedó configurado para registrar las conversiones tras los envíos satisfactorios y fue comprobado técnicamente en el navegador.",
     technologies: [
       "WordPress",
       "PHP",
@@ -312,37 +310,34 @@ export const dataProjects: IDataProjects[] = [
   },
   {
     id: 12,
-    viewMode: "external",
-    company: "H&H Classics",
+    viewMode: "detail",
+    company: "Fulltimeforce",
     categories: ["WordPress", "Frontend", "Backend"],
     features: [
-      "Funcionalidades personalizadas",
-      "Galerías dinámicas mediante AJAX",
-      "Importación y procesamiento de información",
-      "Optimización de rendimiento",
+      "Carga progresiva de imágenes",
+      "Mejoras de interacción en galerías",
+      "Procesamiento de información",
     ],
     stack: "WORDPRESS | PHP | JAVASCRIPT | AJAX",
-    img: "/images/portfolio/case-studies/handh-classics-cover-1200x675.webp",
-    link: "https://handh.co.uk/",
-    pageLink: "handh-classics-galeria-ajax",
+    link: "",
+    pageLink: "galerias-dinamicas-wordpress",
     description:
-      "Participé en la mejora de una galería de vehículos en WordPress mediante carga progresiva por AJAX y ajustes en la interacción entre imagen principal, miniaturas, slider y vista ampliada.",
+      "Colaboré en la mejora de galerías de WordPress mediante carga progresiva de imágenes y ajustes de interacción.",
     type: "case-study",
     featured: true,
-    title: "Galerías de vehículos",
+    title: "Galerías dinámicas",
     summary:
-      "Participé en la mejora de una galería de vehículos en WordPress mediante carga progresiva por AJAX y ajustes en la interacción entre imagen principal, miniaturas, slider y vista ampliada.",
+      "Colaboré en la mejora de galerías de WordPress mediante carga progresiva de imágenes y ajustes de interacción.",
     context:
-      "H&H Classics es un sitio WordPress de una casa de subastas de vehículos clásicos del Reino Unido, con un alto volumen de imágenes, fichas de vehículos y contenido multimedia.",
-    problem: `Las páginas individuales de vehículos cargaban desde el inicio galerías con decenas de imágenes, aumentando la cantidad de recursos necesarios durante la primera carga.\n\nTambién se detectaron inconsistencias en la interacción:\n\n- El zoom podía abrir una imagen diferente a la seleccionada.\n- La imagen principal podía desplazarse al slide incorrecto.\n- Existían casos de imágenes duplicadas dentro de la galería.`,
-    role: "Analicé la estructura de la galería y participé en la implementación de una carga progresiva mediante AJAX. También trabajé en ajustes de interacción entre la imagen principal, las miniaturas, el slider y el popup de vista completa, así como en la importación y el procesamiento de información.",
-    solution: `Se creó un endpoint AJAX para recuperar imágenes adicionales y un archivo JavaScript dedicado al comportamiento de la galería.\n\nTambién se realizaron ajustes en la plantilla individual de vehículos y en el popup de vista completa para mejorar la relación entre la imagen seleccionada y la vista ampliada.\n\nLa implementación permitió reducir la necesidad de solicitar todas las imágenes durante la primera carga y facilitó la realización de pruebas sobre casos de duplicación y comportamientos inconsistentes.`,
+      "Durante mi etapa en Fulltimeforce, colaboré en la mejora de galerías multimedia de un sitio WordPress.",
+    problem:
+      "La carga inicial solicitaba un volumen elevado de imágenes y algunas interacciones de la galería no mantenían sincronizada la selección del usuario.",
+    role:
+      "Analicé la estructura de la galería y participé en la implementación de carga progresiva mediante AJAX. También ajusté la interacción entre la imagen seleccionada, las miniaturas y la vista ampliada.",
+    solution:
+      "Implementé una solicitud AJAX para cargar imágenes adicionales cuando se necesitan y realicé ajustes en el comportamiento de la galería para mantener sincronizada la imagen seleccionada con su vista ampliada.",
     result:
-      "La galería quedó preparada para cargar imágenes adicionales de manera progresiva. También se aplicaron mejoras sobre la selección de imágenes y la vista ampliada, aunque el comportamiento continuó requiriendo validaciones e iteraciones en determinados escenarios.",
-    alt: "Ficha de un vehículo clásico en H&H Classics con galería de imágenes",
-    coverImage:
-      "/images/portfolio/case-studies/handh-classics-cover-1200x675.webp",
-    publicUrl: "https://handh.co.uk/",
+      "La galería quedó preparada para cargar imágenes progresivamente y se mejoró la relación entre la selección y la vista ampliada.",
     technologies: [
       "WordPress",
       "PHP",
@@ -355,43 +350,34 @@ export const dataProjects: IDataProjects[] = [
   },
   {
     id: 13,
-    viewMode: "image",
-    pageImage: {
-      src: "/images/portfolio/projects-page/my-chef-_steph.webp",
-      width: 3840,
-      height: 14154,
-    },
-    company: "My Chef Steph",
+    viewMode: "detail",
+    company: "Fulltimeforce",
     categories: ["WordPress", "E-commerce"],
     features: [
-      "Personalización de WooCommerce",
-      "Definición de flujos de Mailchimp",
-      "Formularios",
-      "Gift cards",
-      "Mejoras del proceso de compra",
+      "Personalización de tarjetas de regalo",
+      "Flujos de email marketing",
+      "Mejoras en funcionalidades de comercio electrónico",
     ],
     stack: "WORDPRESS | WOOCOMMERCE | PHP | MAILCHIMP",
-    img: "/images/portfolio/case-studies/my-chef-steph-cover-1200x675.webp",
-    link: "https://mychefsteph-bqha9.projectbeta.co.uk/",
-    pageLink: "my-chef-steph-gift-cards-mailchimp",
+    link: "",
+    pageLink: "tarjetas-regalo-email-marketing",
     description:
-      "Adapté el flujo de gift cards en WooCommerce y participé en la definición de una estructura de etiquetado en Mailchimp basada en formularios, compras e intereses del cliente.",
+      "Personalicé funcionalidades de tarjetas de regalo en WooCommerce y colaboré en la definición de flujos de comunicación por email.",
     type: "case-study",
     featured: true,
-    title: "Gift Cards y Mailchimp",
+    title: "Tarjetas de regalo y email marketing",
     summary:
-      "Adapté el flujo de gift cards en WooCommerce y participé en la definición de una estructura de etiquetado en Mailchimp basada en formularios, compras e intereses del cliente.",
+      "Personalicé funcionalidades de tarjetas de regalo en WooCommerce y colaboré en la definición de flujos de comunicación por email.",
     context:
-      "My Chef Steph es un sitio WordPress con WooCommerce para una marca gastronómica que ofrece comidas semanales, catering, clases de cocina, cenas especiales, gift cards y donaciones.",
-    problem: `El proyecto requería reorganizar varias funcionalidades comerciales dentro de WordPress y WooCommerce.\n\nLos principales puntos fueron:\n\n- Sustituir el sistema de gift cards basado en YITH por WooCommerce Gift Cards.\n- Configurar montos personalizados y valores predefinidos.\n- Gestionar campos adicionales como destinatario, correo, mensaje y organización benéfica.\n- Aplicar validaciones, precio dinámico y cantidad fija.\n- Definir cómo relacionar formularios de Gravity Forms con tags de Mailchimp.\n- Identificar qué tags podían automatizarse mediante compras o selecciones del formulario.\n- Documentar los casos donde todavía no existía un trigger automático claro.`,
-    role: "Participé en el análisis, desarrollo y adaptación de funcionalidades dentro de WordPress y WooCommerce. Implementé lógica PHP personalizada para las gift cards y colaboré en la definición de los flujos de formularios, compras y etiquetado en Mailchimp.",
-    solution: `Se implementó una adaptación personalizada sobre WooCommerce Gift Cards, incorporando lógica PHP para mostrar, validar y guardar los campos adicionales necesarios.\n\nTambién se configuraron:\n\n- Montos personalizados y valores predefinidos.\n- Precio dinámico.\n- Cantidad fija.\n- Una plantilla específica para la página de gift cards.\n\nPara Mailchimp, se propuso reutilizar un formulario general con el campo **Area of Interest** y asociar cada opción con el tag correspondiente.\n\nAdemás, se plantearon automatizaciones mediante eventos de WooCommerce para determinados escenarios y se documentaron los casos que requerían confirmación del cliente antes de implementarse.`,
+      "Durante mi etapa en Fulltimeforce, colaboré en la evolución de funcionalidades de comercio electrónico y comunicación por email en WordPress.",
+    problem:
+      "El flujo de compra necesitaba admitir tarjetas de regalo con campos adicionales, mientras que los formularios requerían una organización clara de sus etiquetas y comunicaciones.",
+    role:
+      "Implementé lógica PHP para adaptar el flujo de tarjetas de regalo en WooCommerce y colaboré en la definición de flujos de formularios, compras y etiquetas en Mailchimp.",
+    solution:
+      "Personalicé la presentación y validación de los campos requeridos para las tarjetas de regalo. Para Mailchimp, propuse una estructura de etiquetas y automatizaciones; los escenarios que requerían confirmación quedaron identificados antes de su implementación.",
     result:
-      "El flujo de gift cards quedó adaptado al sistema de WooCommerce Gift Cards. También se definió una estructura clara para relacionar formularios, compras y tags de Mailchimp, dejando identificados los puntos que todavía requerían confirmación antes de su automatización.",
-    alt: "Página de gift cards de My Chef Steph en WordPress y WooCommerce",
-    coverImage:
-      "/images/portfolio/case-studies/my-chef-steph-cover-1200x675.webp",
-    publicUrl: "https://mychefsteph-bqha9.projectbeta.co.uk/",
+      "El flujo de tarjetas de regalo quedó adaptado a WooCommerce. También se documentó una propuesta de organización para las etiquetas y automatizaciones de email que aún requerían confirmación.",
     technologies: [
       "WordPress",
       "WooCommerce",
@@ -407,35 +393,29 @@ export const dataProjects: IDataProjects[] = [
   },
   {
     id: 14,
-    viewMode: "image",
-    pageImage: {
-      src: "/images/portfolio/projects-page/veblen-home-page.jpg",
-      width: 3840,
-      height: 20672,
-    },
-    company: "Veblen",
+    viewMode: "detail",
+    company: "Fulltimeforce",
     categories: ["WordPress"],
     stack: "WORDPRESS | PHP | AJAX | WP_QUERY",
-    img: "/images/portfolio/case-studies/veblen-cover-1200x675.webp",
-    link: "https://veblen-int.com/",
-    pageLink: "veblen-vacantes-active-placed",
+    link: "",
+    pageLink: "gestion-vacantes-wordpress",
     description:
-      "Analicé y definí una solución para separar correctamente vacantes Active y Placed, alineando consultas PHP, filtros, paginación y peticiones AJAX con el sistema vigente.",
+      "Analicé una propuesta para organizar la gestión de vacantes en WordPress, alineando consultas, filtros, paginación y peticiones AJAX.",
     type: "case-study",
     featured: false,
     title: "Gestión de vacantes",
     summary:
-      "Analicé y definí una solución para separar correctamente vacantes Active y Placed, alineando consultas PHP, filtros, paginación y peticiones AJAX con el sistema vigente.",
+      "Analicé una propuesta para organizar la gestión de vacantes en WordPress, alineando consultas, filtros, paginación y peticiones AJAX.",
     context:
-      "Veblen es un sitio WordPress de una empresa de reclutamiento que gestiona sus vacantes mediante un custom post type y una taxonomía de estados.",
-    problem: `Las vacantes se mostraban de forma inconsistente entre las distintas secciones del sitio.\n\nEn /jobs-search/:\n\n- Se mezclaban vacantes Active y Placed.\n- Los filtros y peticiones AJAX no garantizaban resultados únicamente Active.\n- La cantidad de resultados por página era diferente entre la carga inicial y AJAX.\n\nEn /roles-we-recruit/:\n\n- No se mostraban vacantes.\n- Aparecía el mensaje “Job listings are unavailable”.\n- La sección todavía dependía de un custom post type y un shortcode antiguos.\n\nEl sistema vigente utilizaba el custom post type veblen_job y la taxonomía job_status, con los términos active y placed.`,
-    role: "Analicé las consultas PHP, los filtros, la paginación y el comportamiento de las peticiones AJAX.\n\nIdentifiqué la diferencia entre el sistema antiguo y el sistema vigente, y definí la estrategia técnica para que cada página consultara únicamente las vacantes correspondientes a su función.",
-    solution: `Para /jobs-search/, se definió:\n\n- Aplicar obligatoriamente el filtro job_status=active.\n- Mantener el mismo filtro en la consulta inicial, búsquedas, paginación y AJAX.\n- Unificar la cantidad de resultados por página.\n\nPara /roles-we-recruit/, se propuso:\n\n- Sustituir la consulta basada en el sistema antiguo.\n- Consultar el custom post type veblen_job.\n- Filtrar los resultados por job_status=placed.\n\nDe esta forma, cada sección mantendría una responsabilidad clara y un comportamiento consistente.`,
+      "Durante mi etapa en Fulltimeforce, analicé una propuesta de mejora para la administración y presentación de vacantes en WordPress.",
+    problem:
+      "La carga inicial y las búsquedas dinámicas podían mostrar resultados inconsistentes y no mantenían los mismos criterios de filtrado y paginación.",
+    role:
+      "Analicé las consultas PHP, los filtros, la paginación y las peticiones AJAX. Definí una estrategia técnica para separar los listados según su estado.",
+    solution:
+      "La propuesta consistió en aplicar los mismos criterios de estado y paginación en la carga inicial, las búsquedas y las peticiones AJAX, y actualizar las consultas de las secciones que utilizaban lógica anterior.",
     result:
-      "Se documentó una solución técnica para corregir la mezcla de estados en /jobs-search/, alinear la carga inicial con las peticiones AJAX y actualizar /roles-we-recruit/ para que utilizara el sistema vigente de vacantes.\n\nLa implementación final y su validación en producción quedaron fuera del alcance documentado de este caso.",
-    alt: "Página de búsqueda de vacantes del sitio web de Veblen",
-    coverImage: "/images/portfolio/case-studies/veblen-cover-1200x675.webp",
-    publicUrl: "https://veblen-int.com/",
+      "Se documentó una propuesta técnica. La implementación final y su validación en producción quedaron fuera del alcance de este trabajo.",
     technologies: [
       "WordPress",
       "PHP",
@@ -495,31 +475,29 @@ export const dataProjects: IDataProjects[] = [
   },
   {
     id: 16,
-    viewMode: "external",
-    company: "Tokenovate",
+    viewMode: "detail",
+    company: "Fulltimeforce",
     categories: ["WordPress", "Frontend"],
     stack: "WORDPRESS | PHP | REDIRECCIONES | BROWSERSTACK",
-    img: "/images/portfolio/case-studies/tokenovate-cover-1200x675.webp",
-    link: "https://www.tokenovate.com/",
-    pageLink: "tokenovate-rutas-navegacion-cta",
+    link: "",
+    pageLink: "actualizaciones-sitio-wordpress",
     description:
-      "Configuré una redirección 301, unifiqué la terminología de navegación y corregí el destino del CTA de solicitud de demo para mantener la consistencia funcional y de contenido del sitio.",
+      "Realicé actualizaciones de navegación, enlaces de llamadas a la acción y redirecciones en WordPress.",
     type: "case-study",
     featured: false,
     title: "Actualizaciones web",
     summary:
-      "Configuré una redirección 301, unifiqué la terminología de navegación y corregí el destino del CTA de solicitud de demo para mantener la consistencia funcional y de contenido del sitio.",
+      "Realicé actualizaciones de navegación, enlaces de llamadas a la acción y redirecciones en WordPress.",
     context:
-      "Tokenovate es un sitio corporativo en WordPress orientado a tecnología financiera y normalización de datos.",
+      "Durante mi etapa en Fulltimeforce, colaboré en tareas de mantenimiento y actualización de un sitio corporativo desarrollado con WordPress.",
     problem:
-      "El sitio requería actualizar una ruta antigua, alinear textos visibles en el header y footer, y corregir el destino de una llamada a la acción.\n\nEsto generaba inconsistencias entre la URL disponible, la terminología utilizada en la navegación y el flujo hacia la página de solicitud de demo.",
-    role: "Realicé los ajustes en WordPress y validé que la redirección, los enlaces y los textos fueran consistentes entre las distintas áreas del sitio.\n\nTambién revisé el comportamiento en diferentes navegadores y resoluciones.",
-    solution: `Se configuró una redirección 301 desde:\n\n\`/use-cases/trade-data-normalisation/\`\n\nhacia:\n\n\`/use-cases/data-normalisation/\`\n\nAdemás:\n\n- Se actualizaron los textos del header y footer para utilizar **Data Normalisation**.\n- Se corrigió el enlace del CTA **Request a Demo** para dirigirlo a \`/book-a-demo/\`.\n- Se realizaron pruebas funcionales y visuales.\n- Se validó el comportamiento mediante BrowserStack.`,
+      "Era necesario actualizar rutas, mantener una terminología consistente entre las áreas de navegación y asegurar que las llamadas a la acción llevaran al destino correcto.",
+    role:
+      "Realicé los ajustes en WordPress y comprobé la consistencia de las redirecciones, los enlaces y los textos en distintas áreas del sitio.",
+    solution:
+      "Configuré una redirección permanente, actualicé los textos de navegación y corregí el destino de una llamada a la acción. Revisé el comportamiento en distintos navegadores y resoluciones.",
     result:
-      "La URL anterior quedó redirigida permanentemente hacia la nueva. La navegación pasó a utilizar una terminología consistente y el CTA **Request a Demo** quedó enlazado correctamente con la página de reserva de demo.",
-    alt: "Página de Tokenovate con navegación Data Normalisation y botón Request a Demo",
-    coverImage: "/images/portfolio/case-studies/tokenovate-cover-1200x675.webp",
-    publicUrl: "https://www.tokenovate.com/",
+      "Las rutas, los textos de navegación y el destino de la llamada a la acción quedaron actualizados y comprobados.",
     technologies: [
       "WordPress",
       "PHP",

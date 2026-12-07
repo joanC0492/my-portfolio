@@ -18,6 +18,19 @@ loaded.paths = Module._nodeModulePaths(path.dirname(filename));
 loaded._compile(compiled, filename);
 const { getProjectUrl, getAvailableCategories, filterProjects } = loaded.exports;
 
+const portfolioFilename = path.resolve(
+  __dirname,
+  "../src/app/(pages)/home/_data/portfolio.data.ts"
+);
+const portfolioCompiled = ts.transpileModule(
+  readFileSync(portfolioFilename, "utf8"),
+  { compilerOptions: { module: ts.ModuleKind.CommonJS } }
+).outputText;
+const portfolioModule = new Module(portfolioFilename, module);
+portfolioModule.paths = Module._nodeModulePaths(path.dirname(portfolioFilename));
+portfolioModule._compile(portfolioCompiled, portfolioFilename);
+const { dataProjects } = portfolioModule.exports;
+
 const project = {
   viewMode: "external",
   type: "case-study",
@@ -77,6 +90,27 @@ test("un filtro admite varias categorías por proyecto sin duplicarlo", () => {
   ];
   assert.deepEqual(filterProjects(projects, "Frontend").map((item) => item.id), [1]);
   assert.deepEqual(filterProjects(projects, "Todos").map((item) => item.id), [1, 2]);
+});
+
+test("los casos de Fulltimeforce no exponen marcas, enlaces ni imágenes de clientes", () => {
+  const projectIds = [11, 12, 13, 14, 16];
+  const formerClientNames = /MoveMyBike|H&H Classics|My Chef Steph|Veblen|Tokenovate/i;
+  const projects = projectIds.map((id) =>
+    dataProjects.find((item) => item.id === id)
+  );
+
+  assert.ok(projects.every(Boolean));
+
+  for (const project of projects) {
+    assert.equal(project.company, "Fulltimeforce");
+    assert.equal(project.viewMode, "detail");
+    assert.equal(project.link, "");
+    assert.equal(project.publicUrl, undefined);
+    assert.equal(project.img, undefined);
+    assert.equal(project.pageImage, undefined);
+    assert.equal(project.coverImage, undefined);
+    assert.doesNotMatch(JSON.stringify(project), formerClientNames);
+  }
 });
 
 test("sin URL externa no cambia silenciosamente a la captura", () => {

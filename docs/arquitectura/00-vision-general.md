@@ -1,6 +1,6 @@
 # Visión general del proyecto
 
-**Última revisión:** 2026-12-01.
+**Última revisión:** 2026-12-07.
 
 ## Propósito y estructura
 
@@ -19,12 +19,13 @@ El portafolio presenta a Joan Cochachi como Full Stack & WordPress Developer. La
 
 ## Comportamiento comprobable
 
-- Hay **18 proyectos**: siete destacados y once en «Otros proyectos»; 16 tienen `pageLink`. El sistema bancario es el único proyecto privado y se muestra con un icono genérico, sin captura ni enlace del cliente.
+- Hay **18 proyectos**: siete destacados y once en «Otros proyectos»; 16 tienen `pageLink`. Cinco entradas de experiencia de Fulltimeforce usan títulos genéricos, sin nombres de clientes, enlaces externos ni imágenes asociadas.
+- El sistema bancario es el único proyecto privado y se muestra con un icono genérico, sin captura ni enlace del cliente.
 - Hay siete experiencias; la línea de tiempo muestra todas y coloca FREELANCE, vigente, primero.
 - El selector de CV ofrece los PDF de WordPress y Full Stack disponibles. Frontend y Backend aparecen como pendientes sin enlaces.
 - Los filtros se derivan de categorías presentes. `Automatización` pertenece al contrato, pero no aparece hasta que haya un proyecto publicado con esa categoría.
-- El detalle técnico muestra solo secciones con información disponible y conserva las capturas públicas. Los casos editoriales y los datos TypeScript requieren sincronización manual.
+- El detalle técnico muestra solo secciones con información disponible. Las cinco entradas genéricas de Fulltimeforce muestran un icono en lugar de capturas; los demás proyectos conservan sus recursos configurados. Los casos editoriales y los datos TypeScript requieren sincronización manual.
 
 ## Límites
 
-Las URLs externas pueden cambiar después de la revisión. Los textos de casos conservan los matices documentados: por ejemplo, Veblen describe una solución propuesta, no una implementación validada. No se publican métricas ni recursos internos del proyecto bancario. La aplicación mantiene datos locales; añadir JCC Real Estate exige documentarlo antes en el catálogo.
+Las URLs externas pueden cambiar después de la revisión. La entrada sobre gestión de vacantes describe una propuesta, no una implementación validada. Los archivos de imagen originales de las cinco entradas anonimizadas siguen en `public/`, aunque ya no se referencian desde el portafolio y continúan accesibles por sus rutas directas. No se publican métricas ni recursos internos del proyecto bancario. La aplicación mantiene datos locales; añadir JCC Real Estate exige documentarlo antes en el catálogo.

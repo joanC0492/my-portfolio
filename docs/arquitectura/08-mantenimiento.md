@@ -1,6 +1,15 @@
 # Mantenimiento de la documentación y verificación
 
-**Última revisión:** 2026-12-01.
+**Última revisión:** 2026-12-07.
+
+## Anonimización de casos de Fulltimeforce (2026-12-07)
+
+- Cinco fichas ahora se atribuyen a Fulltimeforce con títulos y slugs genéricos. Se quitaron sus nombres de cliente, URLs externas e imágenes referenciadas; las rutas nuevas mantienen los detalles de experiencia con el nivel de validación documentado.
+- Los slugs anteriores ya no se generan. El build confirmó 16 rutas de proyecto y 17 URLs en el sitemap contando la página principal; las rutas nuevas no contienen marcas de cliente.
+- Los archivos de imagen originales permanecen en `public/` por decisión del propietario; ya no se muestran en las fichas, pero siguen accesibles si alguien conoce sus URLs directas. Los documentos editoriales en `docs/case-studies/` tampoco se modificaron y no se importan en la web.
+- `node --test tests/project-view.test.cjs`: 22 pruebas aprobadas, 0 fallidas. La prueba añadida comprueba que las cinco fichas no exponen marcas de cliente, enlaces externos ni campos de imagen.
+- `npm run lint` y `npx --no-install tsc --noEmit`: terminaron sin errores. `$env:SITE_URL = 'https://joancochachi.dev'; npm run build`: terminó correctamente y generó 23 páginas estáticas; Browserslist avisó que `caniuse-lite` está desactualizada.
+- Se inspeccionó el HTML estático de las cinco rutas y el sitemap: mantienen la atribución a Fulltimeforce, no contienen nombres o slugs anteriores y el sitemap conserva 17 URLs. No se comprobó el despliegue, la indexación efectiva ni la retirada de resultados ya almacenados por buscadores.
 
 ## Enlaces de proyectos (2026-12-01)
 

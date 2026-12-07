@@ -1,6 +1,6 @@
 # `public` y `docs`: recursos y contenido editorial
 
-**Última revisión:** 2026-12-01.
+**Última revisión:** 2026-12-07.
 
 ## Recursos públicos
 
@@ -15,18 +15,18 @@
 | [`joan-cochachi-og.png`](../../public/images/portfolio/joan-cochachi-og.png) | Imagen social estática de 1200 × 630 px con la paleta del sitio |
 | [`public/images/portfolio/`](../../public/images/portfolio/) | Fondo Hero y laptop de About, conservados |
 
-El proyecto bancario no tiene imagen en `public/`: tarjeta, modal y detalle renderizan un icono genérico de `react-icons`. No se incorporaron capturas ni enlaces internos del cliente. Las imágenes de casos siguen priorizando `pageImage`; sus dimensiones declaradas deben coincidir con los recursos. La laptop de About sigue oculta con `hidden`.
+El proyecto bancario no tiene imagen en `public/`: tarjeta, modal y detalle renderizan un icono genérico de `react-icons`. Cinco entradas atribuidas a Fulltimeforce tampoco referencian imágenes ni URLs de clientes y muestran un icono genérico. Sus archivos originales se conservan en `public/` por ahora y siguen accesibles por URL directa; no se usan en las páginas. Las imágenes de los demás casos siguen priorizando `pageImage`; sus dimensiones declaradas deben coincidir con los recursos. La laptop de About sigue oculta con `hidden`.
 
 ## Contenido editorial
 
 [`docs/case-studies/`](../case-studies/) contiene los seis casos WordPress previos y los nuevos documentos de [Solgas](../case-studies/solgas.md) y [sistema bancario](../case-studies/sistema-interno-compensaciones-sector-bancario.md). `portfolio.data.ts` es la copia consumida por la web. Los apartados sobre H&H Classics y Offitravel incorporan información nueva aportada por el propietario; My Chef Steph mantiene la distinción entre gift cards implementadas y automatizaciones de Mailchimp propuestas.
 
-Los seis casos anteriores mantienen su aprobación editorial previa y ahora indican que las imágenes públicas ya están conectadas. Su presencia no se usa como prueba de nuevos resultados o métricas. H&H Classics, Offitravel y Veblen conservan límites de validación.
+Los documentos editoriales de `docs/case-studies/` no se importan en la web y no se modificaron en esta entrega; conservan contenido histórico que no coincide en todos sus detalles con las cinco fichas genéricas de `portfolio.data.ts`. Las páginas públicas consumen únicamente los datos TypeScript. Las limitaciones de validación siguen explícitas en las fichas publicadas.
 
 ## Mantenimiento
 
 1. Antes de habilitar un CV, comprobar que el PDF existe en `public/docs/` y añadir su ruta fija a `dataCurriculums`; el selector no construye nombres por año.
-2. Al modificar un caso, revisar su Markdown y el registro en `portfolio.data.ts`. Registrar diferencias deliberadas.
+2. Al modificar un caso, revisar su Markdown y el registro en `portfolio.data.ts`. Registrar diferencias deliberadas, especialmente cuando una ficha publicada se anonimiza mientras el documento editorial se conserva.
 3. Una captura completa nueva requiere archivo público, `pageImage` con ruta y dimensiones reales, y un slug único. `viewMode: "detail"` permite un caso sin captura.
 
 No se verificó la disponibilidad permanente de URLs de terceros ni se publicaron archivos confidenciales del caso bancario.

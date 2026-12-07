@@ -115,7 +115,11 @@ export const ProjectCarrousel = () => {
           <div
             className="flex aspect-video items-center justify-center rounded-lg bg-jc-blue-1/10 dark:bg-white/5"
             role="img"
-            aria-label="Representación genérica de un sistema empresarial privado"
+            aria-label={
+              project.private
+                ? "Representación genérica de un sistema empresarial privado"
+                : "Representación genérica de un proyecto web"
+            }
           >
             <FaBuildingColumns
               className="text-6xl text-jc-blue-1 dark:text-blue-300"

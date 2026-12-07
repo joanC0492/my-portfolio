@@ -1,6 +1,6 @@
 # `home/_data` y `home/_domain`: contenido y contratos
 
-**Última revisión:** 2026-12-01.
+**Última revisión:** 2026-12-07.
 
 ## Fuentes
 
@@ -20,7 +20,7 @@
 
 ## Contenido y límites
 
-Solgas (ID 1) conserva su imagen y slug, tiene URL pública corregida y figura como destacado. El sistema bancario (ID 17) es un caso privado con `viewMode: "detail"`, sin `img` ni enlace externo. Los seis casos WordPress anteriores conservan su contenido, con H&H Classics, Offitravel y My Chef Steph destacados. Veblen describe análisis y propuesta, sin afirmar implementación final. Los demás proyectos permanecen en el catálogo; las categorías de Exsa e Infopesa se basan en el stack documentado y no añaden funciones no registradas.
+Solgas (ID 1) conserva su imagen y slug, tiene URL pública corregida y figura como destacado. El sistema bancario (ID 17) es un caso privado con `viewMode: "detail"`, sin `img` ni enlace externo. Cinco entradas atribuidas a Fulltimeforce usan `viewMode: "detail"`, títulos y slugs genéricos, `link` vacío y ningún campo de imagen o URL pública. Sus descripciones no identifican los sitios de los clientes; la entrada sobre vacantes conserva explícitamente que se documentó una propuesta y no una implementación final. Los demás proyectos permanecen en el catálogo; las categorías de Exsa e Infopesa se basan en el stack documentado y no añaden funciones no registradas.
 
 `dataCurriculums` enlaza los PDF existentes de WordPress y Full Stack con nombres estables de 2026. Frontend y Backend no tienen `href`; añadir un PDF verificado y su ruta habilita su descarga. No se calcula el nombre por año en ejecución.
 
